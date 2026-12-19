@@ -1,0 +1,250 @@
+@baseUrl = http://localhost:8080
+@usuario = ain.cortes
+@albumId = 1
+@laminaId = 1
+
+### 1. Listar todos los albumes con resumen (TC-03)
+GET {{baseUrl}}/api/albumes
+
+### 2. Filtrar albumes por nombre
+GET {{baseUrl}}/api/albumes?nombre=mundial
+
+### 3. Obtener detalle de album por ID
+GET {{baseUrl}}/api/albumes/{{albumId}}
+
+### 4. Error 404: Album inexistente (TC-16)
+GET {{baseUrl}}/api/albumes/99999
+
+### 5. Error 400: Letras en path numerico albumId (TC-19)
+GET {{baseUrl}}/api/albumes/abc
+
+### 6. Crear album (TC-03)
+POST {{baseUrl}}/api/albumes
+Content-Type: application/json
+X-Usuario: {{usuario}}
+
+{
+  "nombre": "Copa America 2026 — Edicion Especial",
+  "editorial": "Panini",
+  "descripcion": "Coleccion oficial Copa America",
+  "imagenUrl": "https://ejemplo.cl/portadas/copa2026.png",
+  "fechaLanzamiento": "2026-06-01",
+  "tipoLaminas": "Comunes, Especiales y Doradas"
+}
+
+### 7. Error 409: Crear album con nombre duplicado (TC-04)
+POST {{baseUrl}}/api/albumes
+Content-Type: application/json
+X-Usuario: {{usuario}}
+
+{
+  "nombre": "copa america 2026 — edicion especial",
+  "fechaLanzamiento": "2026-06-01",
+  "tipoLaminas": "Comunes"
+}
+
+### 8. Actualizar album
+PUT {{baseUrl}}/api/albumes/{{albumId}}
+Content-Type: application/json
+X-Usuario: {{usuario}}
+
+{
+  "nombre": "Mundial 2026 — Edición Oficial",
+  "editorial": "Panini Chile",
+  "descripcion": "Álbum oficial de selecciones participantes 2026",
+  "imagenUrl": "https://ejemplo.cl/portadas/mundial2026.png",
+  "fechaLanzamiento": "2026-03-15",
+  "tipoLaminas": "Comunes, Especiales, Holográficas y Doradas"
+}
+
+### 9. Subir portada de album (reemplazar ./ruta/portada.png por archivo real)
+POST {{baseUrl}}/api/albumes/{{albumId}}/imagen
+X-Usuario: {{usuario}}
+Content-Type: multipart/form-data; boundary=BoundaryPortada
+
+--BoundaryPortada
+Content-Disposition: form-data; name="archivo"; filename="portada.png"
+Content-Type: image/png
+
+< ./docs/capturas/portada.png
+--BoundaryPortada--
+
+### 10. Listar laminas del album con filtros combinados
+GET {{baseUrl}}/api/albumes/{{albumId}}/laminas?estado=REPETIDA&tipo=DORADA&q=Messi
+
+### 11. Obtener detalle de lamina
+GET {{baseUrl}}/api/albumes/{{albumId}}/laminas/{{laminaId}}
+
+### 12. Crear lamina individual en album (TC-05)
+POST {{baseUrl}}/api/albumes/{{albumId}}/laminas
+Content-Type: application/json
+X-Usuario: {{usuario}}
+
+{
+  "codigo": "BRA-10",
+  "numeroOrden": 25,
+  "nombre": "Vinicius Jr",
+  "tipoLamina": "ESPECIAL",
+  "seccion": "Brasil",
+  "fechaLanzamiento": "2026-03-20",
+  "cantidad": 2
+}
+
+### 13. Error 409: Codigo de lamina duplicado en mismo album (TC-06)
+POST {{baseUrl}}/api/albumes/{{albumId}}/laminas
+Content-Type: application/json
+X-Usuario: {{usuario}}
+
+{
+  "codigo": "BRA-10",
+  "nombre": "Vinicius Jr",
+  "tipoLamina": "ESPECIAL",
+  "cantidad": 1
+}
+
+### 14. Error 400: Fecha de lamina anterior al album (TC-07)
+POST {{baseUrl}}/api/albumes/{{albumId}}/laminas
+Content-Type: application/json
+X-Usuario: {{usuario}}
+
+{
+  "codigo": "ESP-01",
+  "nombre": "Escudo Espana",
+  "tipoLamina": "COMUN",
+  "fechaLanzamiento": "2025-01-01",
+  "cantidad": 1
+}
+
+### 15. Error 400: Letras en campo numerico 'cantidad' (TC-19)
+POST {{baseUrl}}/api/albumes/{{albumId}}/laminas
+Content-Type: application/json
+X-Usuario: {{usuario}}
+
+{
+  "codigo": "URU-09",
+  "nombre": "Luis Suarez",
+  "tipoLamina": "COMUN",
+  "cantidad": "abc"
+}
+
+### 16. Carga masiva atomica /lote (TC-08)
+POST {{baseUrl}}/api/albumes/{{albumId}}/laminas/lote
+Content-Type: application/json
+X-Usuario: {{usuario}}
+
+{
+  "modo": "CREAR_O_SUMAR",
+  "laminas": [
+    {
+      "codigo": "URU-01",
+      "numeroOrden": 30,
+      "nombre": "Escudo Uruguay",
+      "tipoLamina": "HOLOGRAFICA",
+      "seccion": "Uruguay",
+      "cantidad": 0
+    },
+    {
+      "codigo": "COL-10",
+      "numeroOrden": 40,
+      "nombre": "James Rodriguez",
+      "tipoLamina": "ESPECIAL",
+      "seccion": "Colombia",
+      "cantidad": 3
+    }
+  ]
+}
+
+### 17. Error 400: Carga masiva con codigos duplicados en payload -> rollback total (TC-09)
+POST {{baseUrl}}/api/albumes/{{albumId}}/laminas/lote
+Content-Type: application/json
+X-Usuario: {{usuario}}
+
+{
+  "modo": "CREAR_O_SUMAR",
+  "laminas": [
+    {
+      "codigo": "DUP-01",
+      "nombre": "Lamina Uno",
+      "tipoLamina": "COMUN",
+      "cantidad": 1
+    },
+    {
+      "codigo": "dup-01",
+      "nombre": "Lamina Dos",
+      "tipoLamina": "COMUN",
+      "cantidad": 2
+    }
+  ]
+}
+
+### 18. Ajuste rapido de cantidad +1 (TC-10)
+PATCH {{baseUrl}}/api/albumes/{{albumId}}/laminas/{{laminaId}}/cantidad
+Content-Type: application/json
+X-Usuario: {{usuario}}
+
+{
+  "delta": 1
+}
+
+### 19. Error 400: Ajuste rapido que resulta en cantidad negativa (TC-10)
+PATCH {{baseUrl}}/api/albumes/{{albumId}}/laminas/{{laminaId}}/cantidad
+Content-Type: application/json
+X-Usuario: {{usuario}}
+
+{
+  "delta": -99
+}
+
+### 20. Subir foto opcional de lamina (TC-13)
+POST {{baseUrl}}/api/albumes/{{albumId}}/laminas/{{laminaId}}/foto
+X-Usuario: {{usuario}}
+Content-Type: multipart/form-data; boundary=BoundaryFoto
+
+--BoundaryFoto
+Content-Disposition: form-data; name="archivo"; filename="lamina.png"
+Content-Type: image/png
+
+< ./docs/capturas/lamina.png
+--BoundaryFoto--
+
+### 21. Error 415: Subir archivo no imagen en foto de lamina (TC-14)
+POST {{baseUrl}}/api/albumes/{{albumId}}/laminas/{{laminaId}}/foto
+X-Usuario: {{usuario}}
+Content-Type: multipart/form-data; boundary=BoundaryTxt
+
+--BoundaryTxt
+Content-Disposition: form-data; name="archivo"; filename="notas.txt"
+Content-Type: text/plain
+
+archivo de texto invalido
+--BoundaryTxt--
+
+### 22. Eliminar foto opcional de lamina
+DELETE {{baseUrl}}/api/albumes/{{albumId}}/laminas/{{laminaId}}/foto
+X-Usuario: {{usuario}}
+
+### 23. Listado de faltantes del album (TC-11)
+GET {{baseUrl}}/api/albumes/{{albumId}}/laminas/faltantes
+
+### 24. Listado de repetidas del album (TC-12)
+GET {{baseUrl}}/api/albumes/{{albumId}}/laminas/repetidas
+
+### 25. Listado global de faltantes
+GET {{baseUrl}}/api/laminas/faltantes
+
+### 26. Listado global de repetidas
+GET {{baseUrl}}/api/laminas/repetidas
+
+### 27. Consultar auditoria en tiempo real (TC-17)
+GET {{baseUrl}}/api/auditoria
+
+### 28. Consultar auditoria filtrada por album y accion
+GET {{baseUrl}}/api/auditoria?entidad=Lamina&albumId={{albumId}}
+
+### 29. Error 409: Eliminar album con laminas sin forzar=true (TC-15)
+DELETE {{baseUrl}}/api/albumes/{{albumId}}
+X-Usuario: {{usuario}}
+
+### 30. Eliminar album con laminas usando ?forzar=true (TC-15)
+DELETE {{baseUrl}}/api/albumes/{{albumId}}?forzar=true
+X-Usuario: {{usuario}}

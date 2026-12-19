@@ -1,0 +1,975 @@
+{
+  "proyecto": "ColeccionaMe API",
+  "version": "1.0.0",
+  "baseUrl": "http://localhost:8080",
+  "swaggerUi": "/swagger-ui.html",
+  "openApiSpec": "/v3/api-docs",
+  "headerOpcionalAuditoria": {
+    "nombre": "X-Usuario",
+    "valorPorDefecto": "coleccionista",
+    "ejemplo": "ain.cortes"
+  },
+  "albumes": [
+    {
+      "metodo": "GET",
+      "ruta": "/api/albumes",
+      "descripcion": "Lista todos los álbumes con su resumen de progreso. Permite filtro parcial opcional por nombre.",
+      "parametros": {
+        "query": {
+          "nombre": "Filtro parcial opcional (ej. ?nombre=mundial)"
+        }
+      },
+      "requestEjemplo": null,
+      "responseExito": {
+        "status": 200,
+        "body": [
+          {
+            "id": 1,
+            "nombre": "Mundial 2026 — Edición Oficial",
+            "editorial": "Panini",
+            "descripcion": "Álbum oficial de selecciones participantes 2026",
+            "imagenUrl": "https://ejemplo.cl/portadas/mundial2026.png",
+            "fechaLanzamiento": "2026-03-15",
+            "tipoLaminas": "Comunes, Especiales, Holográficas y Doradas",
+            "version": 0,
+            "creadoEn": "2026-12-18T20:00:00",
+            "actualizadoEn": "2026-12-18T20:00:00",
+            "resumen": {
+              "totalLaminas": 6,
+              "tenidas": 4,
+              "faltantes": 2,
+              "conRepetidas": 2,
+              "totalEjemplaresRepetidos": 5,
+              "porcentajeCompletado": 66.67
+            }
+          }
+        ]
+      },
+      "responseError": {
+        "status": 400,
+        "body": {
+          "timestamp": "2026-12-18T20:05:00",
+          "status": 400,
+          "error": "Bad Request",
+          "message": "Parametro con tipo de dato invalido en la solicitud",
+          "path": "/api/albumes/abc",
+          "erroresPorCampo": {
+            "albumId": "El campo 'albumId' debe ser un número entero válido"
+          }
+        }
+      }
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/albumes/{albumId}",
+      "descripcion": "Obtiene el detalle completo de un álbum y su resumen estadístico.",
+      "parametros": {
+        "path": {
+          "albumId": 1
+        }
+      },
+      "requestEjemplo": null,
+      "responseExito": {
+        "status": 200,
+        "body": {
+          "id": 1,
+          "nombre": "Mundial 2026 — Edición Oficial",
+          "editorial": "Panini",
+          "descripcion": "Álbum oficial de selecciones participantes 2026",
+          "imagenUrl": "https://ejemplo.cl/portadas/mundial2026.png",
+          "fechaLanzamiento": "2026-03-15",
+          "tipoLaminas": "Comunes, Especiales, Holográficas y Doradas",
+          "version": 0,
+          "creadoEn": "2026-12-18T20:00:00",
+          "actualizadoEn": "2026-12-18T20:00:00",
+          "resumen": {
+            "totalLaminas": 6,
+            "tenidas": 4,
+            "faltantes": 2,
+            "conRepetidas": 2,
+            "totalEjemplaresRepetidos": 5,
+            "porcentajeCompletado": 66.67
+          }
+        }
+      },
+      "responseError": {
+        "status": 404,
+        "body": {
+          "timestamp": "2026-12-18T20:06:00",
+          "status": 404,
+          "error": "Not Found",
+          "message": "Album no encontrado con id: 99999",
+          "path": "/api/albumes/99999",
+          "erroresPorCampo": {}
+        }
+      }
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/albumes",
+      "descripcion": "Crea un nuevo álbum validando unicidad de nombre y fecha de lanzamiento.",
+      "parametros": {},
+      "requestEjemplo": {
+        "nombre": "Mundial 2026 — Edición Oficial",
+        "editorial": "Panini",
+        "descripcion": "Álbum oficial de selecciones participantes 2026",
+        "imagenUrl": "https://ejemplo.cl/portadas/mundial2026.png",
+        "fechaLanzamiento": "2026-03-15",
+        "tipoLaminas": "Comunes, Especiales y Holográficas"
+      },
+      "responseExito": {
+        "status": 201,
+        "body": {
+          "id": 1,
+          "nombre": "Mundial 2026 — Edición Oficial",
+          "editorial": "Panini",
+          "descripcion": "Álbum oficial de selecciones participantes 2026",
+          "imagenUrl": "https://ejemplo.cl/portadas/mundial2026.png",
+          "fechaLanzamiento": "2026-03-15",
+          "tipoLaminas": "Comunes, Especiales y Holográficas",
+          "version": 0,
+          "creadoEn": "2026-12-18T20:00:00",
+          "actualizadoEn": "2026-12-18T20:00:00",
+          "resumen": {
+            "totalLaminas": 0,
+            "tenidas": 0,
+            "faltantes": 0,
+            "conRepetidas": 0,
+            "totalEjemplaresRepetidos": 0,
+            "porcentajeCompletado": 0.0
+          }
+        }
+      },
+      "responseError": {
+        "status": 409,
+        "body": {
+          "timestamp": "2026-12-18T20:07:00",
+          "status": 409,
+          "error": "Conflict",
+          "message": "Ya existe un album con el nombre 'Mundial 2026 — Edición Oficial'",
+          "path": "/api/albumes",
+          "erroresPorCampo": {}
+        }
+      }
+    },
+    {
+      "metodo": "PUT",
+      "ruta": "/api/albumes/{albumId}",
+      "descripcion": "Actualiza los datos de un álbum existente.",
+      "parametros": {
+        "path": {
+          "albumId": 1
+        }
+      },
+      "requestEjemplo": {
+        "nombre": "Mundial 2026 — Edición Oficial",
+        "editorial": "Panini Chile",
+        "descripcion": "Álbum oficial actualizado",
+        "imagenUrl": "https://ejemplo.cl/portadas/mundial2026-v2.png",
+        "fechaLanzamiento": "2026-03-15",
+        "tipoLaminas": "Comunes, Especiales, Holográficas y Doradas"
+      },
+      "responseExito": {
+        "status": 200,
+        "body": {
+          "id": 1,
+          "nombre": "Mundial 2026 — Edición Oficial",
+          "editorial": "Panini Chile",
+          "descripcion": "Álbum oficial actualizado",
+          "imagenUrl": "https://ejemplo.cl/portadas/mundial2026-v2.png",
+          "fechaLanzamiento": "2026-03-15",
+          "tipoLaminas": "Comunes, Especiales, Holográficas y Doradas",
+          "version": 1,
+          "creadoEn": "2026-12-18T20:00:00",
+          "actualizadoEn": "2026-12-18T20:10:00",
+          "resumen": {
+            "totalLaminas": 6,
+            "tenidas": 4,
+            "faltantes": 2,
+            "conRepetidas": 2,
+            "totalEjemplaresRepetidos": 5,
+            "porcentajeCompletado": 66.67
+          }
+        }
+      },
+      "responseError": {
+        "status": 400,
+        "body": {
+          "timestamp": "2026-12-18T20:11:00",
+          "status": 400,
+          "error": "Bad Request",
+          "message": "Error de validacion en los datos enviados",
+          "path": "/api/albumes/1",
+          "erroresPorCampo": {
+            "nombre": "El nombre del album es obligatorio"
+          }
+        }
+      }
+    },
+    {
+      "metodo": "DELETE",
+      "ruta": "/api/albumes/{albumId}",
+      "descripcion": "Elimina un álbum vacío. Si posee láminas asociadas responde 409 salvo que se envíe ?forzar=true.",
+      "parametros": {
+        "path": {
+          "albumId": 1
+        },
+        "query": {
+          "forzar": "false (usar true para confirmar borrado en cascada)"
+        }
+      },
+      "requestEjemplo": null,
+      "responseExito": {
+        "status": 204,
+        "body": null
+      },
+      "responseError": {
+        "status": 409,
+        "body": {
+          "timestamp": "2026-12-18T20:12:00",
+          "status": 409,
+          "error": "Conflict",
+          "message": "No se puede eliminar el album porque tiene 6 laminas asociadas. Use ?forzar=true para confirmar el borrado completo.",
+          "path": "/api/albumes/1",
+          "erroresPorCampo": {}
+        }
+      }
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/albumes/{albumId}/imagen",
+      "descripcion": "Sube o reemplaza la portada de un álbum vía multipart/form-data (campo 'archivo', máx. 5 MB, JPG/PNG/WEBP).",
+      "parametros": {
+        "path": {
+          "albumId": 1
+        },
+        "multipart": {
+          "archivo": "portada.png (image/png)"
+        }
+      },
+      "requestEjemplo": null,
+      "responseExito": {
+        "status": 200,
+        "body": {
+          "id": 1,
+          "nombre": "Mundial 2026 — Edición Oficial",
+          "editorial": "Panini",
+          "descripcion": "Álbum oficial de selecciones participantes 2026",
+          "imagenUrl": "/uploads/albumes/a1b2c3d4-e5f6-4789-abcd-1234567890ab.png",
+          "fechaLanzamiento": "2026-03-15",
+          "tipoLaminas": "Comunes, Especiales y Holográficas",
+          "version": 1,
+          "creadoEn": "2026-12-18T20:00:00",
+          "actualizadoEn": "2026-12-18T20:15:00",
+          "resumen": {
+            "totalLaminas": 0,
+            "tenidas": 0,
+            "faltantes": 0,
+            "conRepetidas": 0,
+            "totalEjemplaresRepetidos": 0,
+            "porcentajeCompletado": 0.0
+          }
+        }
+      },
+      "responseError": {
+        "status": 415,
+        "body": {
+          "timestamp": "2026-12-18T20:16:00",
+          "status": 415,
+          "error": "Unsupported Media Type",
+          "message": "Solo se permiten imagenes JPG, PNG o WEBP",
+          "path": "/api/albumes/1/imagen",
+          "erroresPorCampo": {
+            "archivo": "Solo se permiten imagenes JPG, PNG o WEBP"
+          }
+        }
+      }
+    }
+  ],
+  "laminasPorAlbum": [
+    {
+      "metodo": "GET",
+      "ruta": "/api/albumes/{albumId}/laminas",
+      "descripcion": "Lista las láminas de un álbum con filtros opcionales por estado, tipo, sección y texto libre.",
+      "parametros": {
+        "path": {
+          "albumId": 1
+        },
+        "query": {
+          "estado": "FALTANTE | TENIDA | REPETIDA",
+          "tipo": "COMUN | ESPECIAL | HOLOGRAFICA | DORADA | LIMITADA",
+          "seccion": "Fragmento de sección (ej. Argentina)",
+          "q": "Texto en código o nombre (ej. Messi)"
+        }
+      },
+      "requestEjemplo": null,
+      "responseExito": {
+        "status": 200,
+        "body": [
+          {
+            "id": 1,
+            "albumId": 1,
+            "albumNombre": "Mundial 2026 — Edición Oficial",
+            "codigo": "ARG-10",
+            "numeroOrden": 10,
+            "nombre": "Lionel Messi",
+            "tipoLamina": "DORADA",
+            "seccion": "Argentina",
+            "fechaLanzamiento": "2026-03-15",
+            "imagenUrl": null,
+            "cantidad": 3,
+            "estado": "REPETIDA",
+            "cantidadRepetidas": 2,
+            "version": 0,
+            "creadoEn": "2026-12-18T20:00:00",
+            "actualizadoEn": "2026-12-18T20:00:00"
+          }
+        ]
+      },
+      "responseError": {
+        "status": 400,
+        "body": {
+          "timestamp": "2026-12-18T20:17:00",
+          "status": 400,
+          "error": "Bad Request",
+          "message": "Parametro con tipo de dato invalido en la solicitud",
+          "path": "/api/albumes/1/laminas",
+          "erroresPorCampo": {
+            "estado": "El campo 'estado' debe ser uno de los valores permitidos: FALTANTE, TENIDA, REPETIDA"
+          }
+        }
+      }
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/albumes/{albumId}/laminas/{laminaId}",
+      "descripcion": "Obtiene el detalle de una lámina verificando pertenencia al álbum.",
+      "parametros": {
+        "path": {
+          "albumId": 1,
+          "laminaId": 1
+        }
+      },
+      "requestEjemplo": null,
+      "responseExito": {
+        "status": 200,
+        "body": {
+          "id": 1,
+          "albumId": 1,
+          "albumNombre": "Mundial 2026 — Edición Oficial",
+          "codigo": "ARG-10",
+          "numeroOrden": 10,
+          "nombre": "Lionel Messi",
+          "tipoLamina": "DORADA",
+          "seccion": "Argentina",
+          "fechaLanzamiento": "2026-03-15",
+          "imagenUrl": null,
+          "cantidad": 3,
+          "estado": "REPETIDA",
+          "cantidadRepetidas": 2,
+          "version": 0,
+          "creadoEn": "2026-12-18T20:00:00",
+          "actualizadoEn": "2026-12-18T20:00:00"
+        }
+      },
+      "responseError": {
+        "status": 404,
+        "body": {
+          "timestamp": "2026-12-18T20:18:00",
+          "status": 404,
+          "error": "Not Found",
+          "message": "Lamina 999 no encontrada en el album 1",
+          "path": "/api/albumes/1/laminas/999",
+          "erroresPorCampo": {}
+        }
+      }
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/albumes/{albumId}/laminas",
+      "descripcion": "Crea una lámina en el álbum validando código único y fecha respecto al álbum.",
+      "parametros": {
+        "path": {
+          "albumId": 1
+        }
+      },
+      "requestEjemplo": {
+        "codigo": "ARG-10",
+        "numeroOrden": 10,
+        "nombre": "Lionel Messi",
+        "tipoLamina": "DORADA",
+        "seccion": "Argentina",
+        "fechaLanzamiento": "2026-03-15",
+        "cantidad": 3
+      },
+      "responseExito": {
+        "status": 201,
+        "body": {
+          "id": 1,
+          "albumId": 1,
+          "albumNombre": "Mundial 2026 — Edición Oficial",
+          "codigo": "ARG-10",
+          "numeroOrden": 10,
+          "nombre": "Lionel Messi",
+          "tipoLamina": "DORADA",
+          "seccion": "Argentina",
+          "fechaLanzamiento": "2026-03-15",
+          "imagenUrl": null,
+          "cantidad": 3,
+          "estado": "REPETIDA",
+          "cantidadRepetidas": 2,
+          "version": 0,
+          "creadoEn": "2026-12-18T20:00:00",
+          "actualizadoEn": "2026-12-18T20:00:00"
+        }
+      },
+      "responseError": {
+        "status": 400,
+        "body": {
+          "timestamp": "2026-12-18T20:19:00",
+          "status": 400,
+          "error": "Bad Request",
+          "message": "Formato o tipo de dato invalido en la solicitud",
+          "path": "/api/albumes/1/laminas",
+          "erroresPorCampo": {
+            "cantidad": "El campo 'cantidad' debe ser un número entero válido"
+          }
+        }
+      }
+    },
+    {
+      "metodo": "PUT",
+      "ruta": "/api/albumes/{albumId}/laminas/{laminaId}",
+      "descripcion": "Actualiza los datos y cantidad de una lámina existente.",
+      "parametros": {
+        "path": {
+          "albumId": 1,
+          "laminaId": 1
+        }
+      },
+      "requestEjemplo": {
+        "codigo": "ARG-10",
+        "numeroOrden": 10,
+        "nombre": "Lionel Messi (Capitán)",
+        "tipoLamina": "DORADA",
+        "seccion": "Argentina",
+        "fechaLanzamiento": "2026-03-15",
+        "cantidad": 1
+      },
+      "responseExito": {
+        "status": 200,
+        "body": {
+          "id": 1,
+          "albumId": 1,
+          "albumNombre": "Mundial 2026 — Edición Oficial",
+          "codigo": "ARG-10",
+          "numeroOrden": 10,
+          "nombre": "Lionel Messi (Capitán)",
+          "tipoLamina": "DORADA",
+          "seccion": "Argentina",
+          "fechaLanzamiento": "2026-03-15",
+          "imagenUrl": null,
+          "cantidad": 1,
+          "estado": "TENIDA",
+          "cantidadRepetidas": 0,
+          "version": 1,
+          "creadoEn": "2026-12-18T20:00:00",
+          "actualizadoEn": "2026-12-18T20:20:00"
+        }
+      },
+      "responseError": {
+        "status": 409,
+        "body": {
+          "timestamp": "2026-12-18T20:21:00",
+          "status": 409,
+          "error": "Conflict",
+          "message": "Ya existe otra lamina con el codigo 'ARG-10' en este album",
+          "path": "/api/albumes/1/laminas/2",
+          "erroresPorCampo": {}
+        }
+      }
+    },
+    {
+      "metodo": "DELETE",
+      "ruta": "/api/albumes/{albumId}/laminas/{laminaId}",
+      "descripcion": "Elimina una lámina del álbum y su foto local si existe.",
+      "parametros": {
+        "path": {
+          "albumId": 1,
+          "laminaId": 1
+        }
+      },
+      "requestEjemplo": null,
+      "responseExito": {
+        "status": 204,
+        "body": null
+      },
+      "responseError": {
+        "status": 404,
+        "body": {
+          "timestamp": "2026-12-18T20:22:00",
+          "status": 404,
+          "error": "Not Found",
+          "message": "Lamina 999 no encontrada en el album 1",
+          "path": "/api/albumes/1/laminas/999",
+          "erroresPorCampo": {}
+        }
+      }
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/albumes/{albumId}/laminas/lote",
+      "descripcion": "Carga masiva atómica de un listado de láminas (CREAR_O_SUMAR, SOLO_CREAR, REEMPLAZAR_CANTIDAD).",
+      "parametros": {
+        "path": {
+          "albumId": 1
+        }
+      },
+      "requestEjemplo": {
+        "modo": "CREAR_O_SUMAR",
+        "laminas": [
+          {
+            "codigo": "ARG-10",
+            "numeroOrden": 10,
+            "nombre": "Lionel Messi",
+            "tipoLamina": "DORADA",
+            "seccion": "Argentina",
+            "fechaLanzamiento": "2026-03-15",
+            "cantidad": 3
+          },
+          {
+            "codigo": "CHI-01",
+            "numeroOrden": 1,
+            "nombre": "Escudo Chile",
+            "tipoLamina": "HOLOGRAFICA",
+            "seccion": "Chile",
+            "cantidad": 0
+          }
+        ]
+      },
+      "responseExito": {
+        "status": 200,
+        "body": {
+          "albumId": 1,
+          "modo": "CREAR_O_SUMAR",
+          "totalProcesadas": 2,
+          "creadas": 2,
+          "actualizadas": 0,
+          "laminas": [
+            {
+              "id": 1,
+              "albumId": 1,
+              "albumNombre": "Mundial 2026 — Edición Oficial",
+              "codigo": "ARG-10",
+              "numeroOrden": 10,
+              "nombre": "Lionel Messi",
+              "tipoLamina": "DORADA",
+              "seccion": "Argentina",
+              "fechaLanzamiento": "2026-03-15",
+              "imagenUrl": null,
+              "cantidad": 3,
+              "estado": "REPETIDA",
+              "cantidadRepetidas": 2,
+              "version": 0,
+              "creadoEn": "2026-12-18T20:23:00",
+              "actualizadoEn": "2026-12-18T20:23:00"
+            },
+            {
+              "id": 2,
+              "albumId": 1,
+              "albumNombre": "Mundial 2026 — Edición Oficial",
+              "codigo": "CHI-01",
+              "numeroOrden": 1,
+              "nombre": "Escudo Chile",
+              "tipoLamina": "HOLOGRAFICA",
+              "seccion": "Chile",
+              "fechaLanzamiento": null,
+              "imagenUrl": null,
+              "cantidad": 0,
+              "estado": "FALTANTE",
+              "cantidadRepetidas": 0,
+              "version": 0,
+              "creadoEn": "2026-12-18T20:23:00",
+              "actualizadoEn": "2026-12-18T20:23:00"
+            }
+          ]
+        }
+      },
+      "responseError": {
+        "status": 400,
+        "body": {
+          "timestamp": "2026-12-18T20:24:00",
+          "status": 400,
+          "error": "Bad Request",
+          "message": "Codigo duplicado dentro del mismo lote: BRA-01",
+          "path": "/api/albumes/1/laminas/lote",
+          "erroresPorCampo": {
+            "laminas": "Codigo duplicado dentro del mismo lote: BRA-01"
+          }
+        }
+      }
+    },
+    {
+      "metodo": "PATCH",
+      "ruta": "/api/albumes/{albumId}/laminas/{laminaId}/cantidad",
+      "descripcion": "Ajuste rápido de cantidad mediante 'delta' (+1/-1) o 'cantidad' absoluta.",
+      "parametros": {
+        "path": {
+          "albumId": 1,
+          "laminaId": 1
+        }
+      },
+      "requestEjemplo": {
+        "delta": 1
+      },
+      "responseExito": {
+        "status": 200,
+        "body": {
+          "id": 1,
+          "albumId": 1,
+          "albumNombre": "Mundial 2026 — Edición Oficial",
+          "codigo": "ARG-10",
+          "numeroOrden": 10,
+          "nombre": "Lionel Messi",
+          "tipoLamina": "DORADA",
+          "seccion": "Argentina",
+          "fechaLanzamiento": "2026-03-15",
+          "imagenUrl": null,
+          "cantidad": 4,
+          "estado": "REPETIDA",
+          "cantidadRepetidas": 3,
+          "version": 1,
+          "creadoEn": "2026-12-18T20:00:00",
+          "actualizadoEn": "2026-12-18T20:25:00"
+        }
+      },
+      "responseError": {
+        "status": 400,
+        "body": {
+          "timestamp": "2026-12-18T20:26:00",
+          "status": 400,
+          "error": "Bad Request",
+          "message": "La cantidad resultante no puede ser negativa",
+          "path": "/api/albumes/1/laminas/1/cantidad",
+          "erroresPorCampo": {
+            "cantidad": "La cantidad resultante no puede ser negativa"
+          }
+        }
+      }
+    },
+    {
+      "metodo": "POST",
+      "ruta": "/api/albumes/{albumId}/laminas/{laminaId}/foto",
+      "descripcion": "Sube o reemplaza la foto opcional de una lámina (multipart/form-data, campo 'archivo').",
+      "parametros": {
+        "path": {
+          "albumId": 1,
+          "laminaId": 1
+        },
+        "multipart": {
+          "archivo": "alexis.png (image/png)"
+        }
+      },
+      "requestEjemplo": null,
+      "responseExito": {
+        "status": 200,
+        "body": {
+          "id": 1,
+          "albumId": 1,
+          "albumNombre": "Mundial 2026 — Edición Oficial",
+          "codigo": "CHI-07",
+          "numeroOrden": 7,
+          "nombre": "Alexis Sánchez",
+          "tipoLamina": "ESPECIAL",
+          "seccion": "Chile",
+          "fechaLanzamiento": null,
+          "imagenUrl": "/uploads/laminas/f9e8d7c6-b5a4-4321-8765-0987654321fe.png",
+          "cantidad": 1,
+          "estado": "TENIDA",
+          "cantidadRepetidas": 0,
+          "version": 1,
+          "creadoEn": "2026-12-18T20:00:00",
+          "actualizadoEn": "2026-12-18T20:27:00"
+        }
+      },
+      "responseError": {
+        "status": 400,
+        "body": {
+          "timestamp": "2026-12-18T20:28:00",
+          "status": 400,
+          "error": "Bad Request",
+          "message": "Debe seleccionar un archivo de imagen no vacio",
+          "path": "/api/albumes/1/laminas/1/foto",
+          "erroresPorCampo": {
+            "archivo": "Debe seleccionar un archivo de imagen no vacio"
+          }
+        }
+      }
+    },
+    {
+      "metodo": "DELETE",
+      "ruta": "/api/albumes/{albumId}/laminas/{laminaId}/foto",
+      "descripcion": "Elimina la foto opcional de una lámina sin borrar la lámina.",
+      "parametros": {
+        "path": {
+          "albumId": 1,
+          "laminaId": 1
+        }
+      },
+      "requestEjemplo": null,
+      "responseExito": {
+        "status": 200,
+        "body": {
+          "id": 1,
+          "albumId": 1,
+          "albumNombre": "Mundial 2026 — Edición Oficial",
+          "codigo": "CHI-07",
+          "numeroOrden": 7,
+          "nombre": "Alexis Sánchez",
+          "tipoLamina": "ESPECIAL",
+          "seccion": "Chile",
+          "fechaLanzamiento": null,
+          "imagenUrl": null,
+          "cantidad": 1,
+          "estado": "TENIDA",
+          "cantidadRepetidas": 0,
+          "version": 2,
+          "creadoEn": "2026-12-18T20:00:00",
+          "actualizadoEn": "2026-12-18T20:29:00"
+        }
+      },
+      "responseError": {
+        "status": 404,
+        "body": {
+          "timestamp": "2026-12-18T20:30:00",
+          "status": 404,
+          "error": "Not Found",
+          "message": "Lamina 999 no encontrada en el album 1",
+          "path": "/api/albumes/1/laminas/999/foto",
+          "erroresPorCampo": {}
+        }
+      }
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/albumes/{albumId}/laminas/faltantes",
+      "descripcion": "Lista las láminas faltantes (cantidad == 0) de un álbum y su total.",
+      "parametros": {
+        "path": {
+          "albumId": 1
+        }
+      },
+      "requestEjemplo": null,
+      "responseExito": {
+        "status": 200,
+        "body": {
+          "albumId": 1,
+          "albumNombre": "Mundial 2026 — Edición Oficial",
+          "totalFaltantes": 1,
+          "laminas": [
+            {
+              "id": 2,
+              "albumId": 1,
+              "albumNombre": "Mundial 2026 — Edición Oficial",
+              "codigo": "CHI-01",
+              "numeroOrden": 1,
+              "nombre": "Escudo Chile",
+              "tipoLamina": "HOLOGRAFICA",
+              "seccion": "Chile",
+              "imagenUrl": null,
+              "cantidad": 0,
+              "estado": "FALTANTE"
+            }
+          ]
+        }
+      },
+      "responseError": {
+        "status": 404,
+        "body": {
+          "timestamp": "2026-12-18T20:31:00",
+          "status": 404,
+          "error": "Not Found",
+          "message": "Album no encontrado con id: 99999",
+          "path": "/api/albumes/99999/laminas/faltantes",
+          "erroresPorCampo": {}
+        }
+      }
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/albumes/{albumId}/laminas/repetidas",
+      "descripcion": "Lista las láminas repetidas (cantidad >= 2) de un álbum con cantidadRepetidas y total acumulado.",
+      "parametros": {
+        "path": {
+          "albumId": 1
+        }
+      },
+      "requestEjemplo": null,
+      "responseExito": {
+        "status": 200,
+        "body": {
+          "albumId": 1,
+          "albumNombre": "Mundial 2026 — Edición Oficial",
+          "totalLaminasRepetidas": 1,
+          "totalEjemplaresRepetidos": 2,
+          "laminas": [
+            {
+              "id": 1,
+              "albumId": 1,
+              "albumNombre": "Mundial 2026 — Edición Oficial",
+              "codigo": "ARG-10",
+              "numeroOrden": 10,
+              "nombre": "Lionel Messi",
+              "tipoLamina": "DORADA",
+              "seccion": "Argentina",
+              "imagenUrl": null,
+              "cantidadTotal": 3,
+              "cantidadRepetidas": 2
+            }
+          ]
+        }
+      },
+      "responseError": {
+        "status": 404,
+        "body": {
+          "timestamp": "2026-12-18T20:32:00",
+          "status": 404,
+          "error": "Not Found",
+          "message": "Album no encontrado con id: 99999",
+          "path": "/api/albumes/99999/laminas/repetidas",
+          "erroresPorCampo": {}
+        }
+      }
+    }
+  ],
+  "laminasGlobales": [
+    {
+      "metodo": "GET",
+      "ruta": "/api/laminas/faltantes",
+      "descripcion": "Lista globalmente todas las láminas faltantes (cantidad == 0) en todos los álbumes.",
+      "parametros": {},
+      "requestEjemplo": null,
+      "responseExito": {
+        "status": 200,
+        "body": {
+          "albumId": null,
+          "albumNombre": null,
+          "totalFaltantes": 2,
+          "laminas": [
+            {
+              "id": 2,
+              "albumId": 1,
+              "albumNombre": "Mundial 2026 — Edición Oficial",
+              "codigo": "CHI-01",
+              "numeroOrden": 1,
+              "nombre": "Escudo Chile",
+              "tipoLamina": "HOLOGRAFICA",
+              "seccion": "Chile",
+              "imagenUrl": null,
+              "cantidad": 0,
+              "estado": "FALTANTE"
+            }
+          ]
+        }
+      },
+      "responseError": {
+        "status": 405,
+        "body": {
+          "timestamp": "2026-12-18T20:33:00",
+          "status": 405,
+          "error": "Method Not Allowed",
+          "message": "Metodo HTTP no soportado para esta ruta: POST",
+          "path": "/api/laminas/faltantes",
+          "erroresPorCampo": {}
+        }
+      }
+    },
+    {
+      "metodo": "GET",
+      "ruta": "/api/laminas/repetidas",
+      "descripcion": "Lista globalmente todas las láminas repetidas (cantidad >= 2) en todos los álbumes.",
+      "parametros": {},
+      "requestEjemplo": null,
+      "responseExito": {
+        "status": 200,
+        "body": {
+          "albumId": null,
+          "albumNombre": null,
+          "totalLaminasRepetidas": 2,
+          "totalEjemplaresRepetidos": 5,
+          "laminas": [
+            {
+              "id": 1,
+              "albumId": 1,
+              "albumNombre": "Mundial 2026 — Edición Oficial",
+              "codigo": "ARG-10",
+              "numeroOrden": 10,
+              "nombre": "Lionel Messi",
+              "tipoLamina": "DORADA",
+              "seccion": "Argentina",
+              "imagenUrl": null,
+              "cantidadTotal": 3,
+              "cantidadRepetidas": 2
+            }
+          ]
+        }
+      },
+      "responseError": {
+        "status": 405,
+        "body": {
+          "timestamp": "2026-12-18T20:34:00",
+          "status": 405,
+          "error": "Method Not Allowed",
+          "message": "Metodo HTTP no soportado para esta ruta: DELETE",
+          "path": "/api/laminas/repetidas",
+          "erroresPorCampo": {}
+        }
+      }
+    }
+  ],
+  "auditoria": [
+    {
+      "metodo": "GET",
+      "ruta": "/api/auditoria",
+      "descripcion": "Consulta la bitácora en tiempo real ordenada descendentemente con filtros opcionales.",
+      "parametros": {
+        "query": {
+          "entidad": "Album | Lamina",
+          "accion": "CREAR | ACTUALIZAR | ELIMINAR | CARGA_MASIVA | ACTUALIZAR_CANTIDAD | SUBIR_FOTO | ELIMINAR_FOTO",
+          "albumId": 1
+        }
+      },
+      "requestEjemplo": null,
+      "responseExito": {
+        "status": 200,
+        "body": [
+          {
+            "id": 15,
+            "accion": "ACTUALIZAR_CANTIDAD",
+            "entidad": "Lamina",
+            "entidadId": 1,
+            "albumId": 1,
+            "usuarioResponsable": "ain.cortes",
+            "origen": "API",
+            "fechaHora": "2026-12-18T20:25:00",
+            "detalleAnterior": "cantidad=3",
+            "detalleNuevo": "cantidad=4 (REPETIDA)"
+          }
+        ]
+      },
+      "responseError": {
+        "status": 400,
+        "body": {
+          "timestamp": "2026-12-18T20:35:00",
+          "status": 400,
+          "error": "Bad Request",
+          "message": "Parametro con tipo de dato invalido en la solicitud",
+          "path": "/api/auditoria",
+          "erroresPorCampo": {
+            "accion": "El campo 'accion' debe ser uno de los valores permitidos: CREAR, ACTUALIZAR, ELIMINAR, CARGA_MASIVA, ACTUALIZAR_CANTIDAD, SUBIR_FOTO, ELIMINAR_FOTO"
+          }
+        }
+      }
+    }
+  ]
+}
