@@ -76,7 +76,7 @@ Content-Type: multipart/form-data; boundary=BoundaryPortada
 Content-Disposition: form-data; name="archivo"; filename="portada_album.jpeg"
 Content-Type: image/jpeg
 
-< ../examen/entrega/portada_album.jpeg
+< ../examen/entrega/albums/mundial_2026/portada_album.jpeg
 --BoundaryPortada--
 
 ### 10. Listar laminas del album con filtros combinados
@@ -243,16 +243,16 @@ X-Usuario: {{usuario}}
   "delta": -99
 }
 
-### 20. Subir foto opcional real de lamina (leo_messi.jpg - TC-13)
+### 20. Subir foto opcional real de lamina (messi.jpg - TC-13)
 POST {{baseUrl}}/api/albumes/{{albumId}}/laminas/{{laminaId}}/foto
 X-Usuario: {{usuario}}
 Content-Type: multipart/form-data; boundary=BoundaryFoto
 
 --BoundaryFoto
-Content-Disposition: form-data; name="archivo"; filename="leo_messi.jpg"
+Content-Disposition: form-data; name="archivo"; filename="messi.jpg"
 Content-Type: image/jpeg
 
-< ../examen/entrega/laminas_jugadores/leo_messi.jpg
+< ../examen/entrega/albums/mundial_2026/laminas_jugadores/messi.jpg
 --BoundaryFoto--
 
 ### 21. Error 415: Subir archivo no imagen en foto de lamina (TC-14)
@@ -299,3 +299,15 @@ X-Usuario: {{usuario}}
 ### 30. Eliminar album 2 con laminas usando ?forzar=true (TC-15)
 DELETE {{baseUrl}}/api/albumes/2?forzar=true
 X-Usuario: {{usuario}}
+
+### 31. Error 404: Listar laminas de album inexistente
+GET {{baseUrl}}/api/albumes/99999/laminas
+
+### 32. Error 404: Eliminar foto de lamina inexistente
+DELETE {{baseUrl}}/api/albumes/{{albumId}}/laminas/999/foto
+
+### 33. Error 404: Faltantes de album inexistente
+GET {{baseUrl}}/api/albumes/99999/laminas/faltantes
+
+### 34. Error 404: Repetidas de album inexistente
+GET {{baseUrl}}/api/albumes/99999/laminas/repetidas

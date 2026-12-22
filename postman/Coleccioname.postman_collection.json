@@ -201,7 +201,7 @@
           }
         },
         {
-          "name": "Subir foto de lámina (leo_messi.jpg)",
+          "name": "Subir foto de lámina (messi.jpg)",
           "request": {
             "method": "POST",
             "header": [
@@ -605,6 +605,72 @@
               "raw": "{{baseUrl}}/api/albumes/2",
               "host": ["{{baseUrl}}"],
               "path": ["api", "albumes", "2"]
+            }
+          }
+        },
+        {
+          "name": "409 - Crear álbum con nombre duplicado (TC-04)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"mundial 2026 — edicion oficial\",\n  \"fechaLanzamiento\": \"2026-03-15\",\n  \"tipoLaminas\": \"Comunes\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/albumes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "albumes"]
+            }
+          }
+        },
+        {
+          "name": "404 - Listar láminas de álbum inexistente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/albumes/99999/laminas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "albumes", "99999", "laminas"]
+            }
+          }
+        },
+        {
+          "name": "404 - Eliminar foto de lámina inexistente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/albumes/{{albumId}}/laminas/999/foto",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "albumes", "{{albumId}}", "laminas", "999", "foto"]
+            }
+          }
+        },
+        {
+          "name": "404 - Faltantes de álbum inexistente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/albumes/99999/laminas/faltantes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "albumes", "99999", "laminas", "faltantes"]
+            }
+          }
+        },
+        {
+          "name": "404 - Repetidas de álbum inexistente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/albumes/99999/laminas/repetidas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "albumes", "99999", "laminas", "repetidas"]
             }
           }
         }
