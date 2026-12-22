@@ -57,16 +57,26 @@ X-Usuario: {{usuario}}
   "tipoLaminas": "Comunes, Especiales, Holográficas y Doradas"
 }
 
-### 9. Subir portada de album (reemplazar ./ruta/portada.png por archivo real)
+### 8.1 Error 400: Actualizar album con nombre vacio
+PUT {{baseUrl}}/api/albumes/3
+Content-Type: application/json
+
+{
+  "nombre": "",
+  "fechaLanzamiento": "2026-06-01",
+  "tipoLaminas": "Comunes"
+}
+
+### 9. Subir portada real del album (portada_album.jpeg)
 POST {{baseUrl}}/api/albumes/{{albumId}}/imagen
 X-Usuario: {{usuario}}
 Content-Type: multipart/form-data; boundary=BoundaryPortada
 
 --BoundaryPortada
-Content-Disposition: form-data; name="archivo"; filename="portada.png"
-Content-Type: image/png
+Content-Disposition: form-data; name="archivo"; filename="portada_album.jpeg"
+Content-Type: image/jpeg
 
-< ./docs/capturas/portada.png
+< ../examen/entrega/portada_album.jpeg
 --BoundaryPortada--
 
 ### 10. Listar laminas del album con filtros combinados
@@ -75,18 +85,18 @@ GET {{baseUrl}}/api/albumes/{{albumId}}/laminas?estado=REPETIDA&tipo=DORADA&q=Me
 ### 11. Obtener detalle de lamina
 GET {{baseUrl}}/api/albumes/{{albumId}}/laminas/{{laminaId}}
 
-### 12. Crear lamina individual en album (TC-05)
+### 12. Crear lamina individual en album (Vinícius Júnior - TC-05)
 POST {{baseUrl}}/api/albumes/{{albumId}}/laminas
 Content-Type: application/json
 X-Usuario: {{usuario}}
 
 {
-  "codigo": "BRA-10",
-  "numeroOrden": 25,
-  "nombre": "Vinicius Jr",
+  "codigo": "BRA-07",
+  "numeroOrden": 7,
+  "nombre": "Vinícius Júnior",
   "tipoLamina": "ESPECIAL",
   "seccion": "Brasil",
-  "fechaLanzamiento": "2026-03-20",
+  "fechaLanzamiento": "2026-03-15",
   "cantidad": 2
 }
 
@@ -96,8 +106,8 @@ Content-Type: application/json
 X-Usuario: {{usuario}}
 
 {
-  "codigo": "BRA-10",
-  "nombre": "Vinicius Jr",
+  "codigo": "BRA-07",
+  "nombre": "Vinícius Júnior",
   "tipoLamina": "ESPECIAL",
   "cantidad": 1
 }
@@ -127,7 +137,7 @@ X-Usuario: {{usuario}}
   "cantidad": "abc"
 }
 
-### 16. Carga masiva atomica /lote (TC-08)
+### 16. Carga masiva atomica /lote con 6 jugadores Mundial 2026 (TC-08)
 POST {{baseUrl}}/api/albumes/{{albumId}}/laminas/lote
 Content-Type: application/json
 X-Usuario: {{usuario}}
@@ -136,20 +146,58 @@ X-Usuario: {{usuario}}
   "modo": "CREAR_O_SUMAR",
   "laminas": [
     {
-      "codigo": "URU-01",
-      "numeroOrden": 30,
-      "nombre": "Escudo Uruguay",
-      "tipoLamina": "HOLOGRAFICA",
-      "seccion": "Uruguay",
+      "codigo": "ENG-05",
+      "numeroOrden": 5,
+      "nombre": "Jude Bellingham",
+      "tipoLamina": "ESPECIAL",
+      "seccion": "Inglaterra",
+      "fechaLanzamiento": "2026-03-15",
+      "cantidad": 1
+    },
+    {
+      "codigo": "NOR-09",
+      "numeroOrden": 9,
+      "nombre": "Erling Haaland",
+      "tipoLamina": "DORADA",
+      "seccion": "Noruega",
+      "fechaLanzamiento": "2026-03-15",
+      "cantidad": 3
+    },
+    {
+      "codigo": "POR-07",
+      "numeroOrden": 7,
+      "nombre": "Cristiano Ronaldo",
+      "tipoLamina": "LIMITADA",
+      "seccion": "Portugal",
+      "fechaLanzamiento": "2026-03-15",
+      "cantidad": 2
+    },
+    {
+      "codigo": "BEL-17",
+      "numeroOrden": 17,
+      "nombre": "Kevin De Bruyne",
+      "tipoLamina": "ESPECIAL",
+      "seccion": "Bélgica",
+      "fechaLanzamiento": "2026-03-15",
+      "cantidad": 1
+    },
+    {
+      "codigo": "MAR-02",
+      "numeroOrden": 2,
+      "nombre": "Achraf Hakimi",
+      "tipoLamina": "COMUN",
+      "seccion": "Marruecos",
+      "fechaLanzamiento": "2026-03-15",
       "cantidad": 0
     },
     {
-      "codigo": "COL-10",
-      "numeroOrden": 40,
-      "nombre": "James Rodriguez",
-      "tipoLamina": "ESPECIAL",
-      "seccion": "Colombia",
-      "cantidad": 3
+      "codigo": "USA-10",
+      "numeroOrden": 10,
+      "nombre": "Christian Pulisic",
+      "tipoLamina": "COMUN",
+      "seccion": "Estados Unidos",
+      "fechaLanzamiento": "2026-03-15",
+      "cantidad": 0
     }
   ]
 }
@@ -195,16 +243,16 @@ X-Usuario: {{usuario}}
   "delta": -99
 }
 
-### 20. Subir foto opcional de lamina (TC-13)
+### 20. Subir foto opcional real de lamina (leo_messi.jpg - TC-13)
 POST {{baseUrl}}/api/albumes/{{albumId}}/laminas/{{laminaId}}/foto
 X-Usuario: {{usuario}}
 Content-Type: multipart/form-data; boundary=BoundaryFoto
 
 --BoundaryFoto
-Content-Disposition: form-data; name="archivo"; filename="lamina.png"
-Content-Type: image/png
+Content-Disposition: form-data; name="archivo"; filename="leo_messi.jpg"
+Content-Type: image/jpeg
 
-< ./docs/capturas/lamina.png
+< ../examen/entrega/laminas_jugadores/leo_messi.jpg
 --BoundaryFoto--
 
 ### 21. Error 415: Subir archivo no imagen en foto de lamina (TC-14)
@@ -241,10 +289,13 @@ GET {{baseUrl}}/api/auditoria
 ### 28. Consultar auditoria filtrada por album y accion
 GET {{baseUrl}}/api/auditoria?entidad=Lamina&albumId={{albumId}}
 
-### 29. Error 409: Eliminar album con laminas sin forzar=true (TC-15)
-DELETE {{baseUrl}}/api/albumes/{{albumId}}
+### 28.1 Error 400: Auditoria con accion invalida
+GET {{baseUrl}}/api/auditoria?accion=INVALIDA
+
+### 29. Error 409: Eliminar album 2 con laminas sin forzar=true (TC-15)
+DELETE {{baseUrl}}/api/albumes/2
 X-Usuario: {{usuario}}
 
-### 30. Eliminar album con laminas usando ?forzar=true (TC-15)
-DELETE {{baseUrl}}/api/albumes/{{albumId}}?forzar=true
+### 30. Eliminar album 2 con laminas usando ?forzar=true (TC-15)
+DELETE {{baseUrl}}/api/albumes/2?forzar=true
 X-Usuario: {{usuario}}

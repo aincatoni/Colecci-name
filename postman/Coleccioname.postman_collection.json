@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "ColeccionaMe API",
-    "description": "Colección completa de endpoints REST de ColeccionaMe (Álbumes, Láminas, Carga Masiva, Faltantes/Repetidas, Fotos, Auditoría y Casos de Error).",
+    "description": "Colección completa de endpoints REST de ColeccionaMe alineada con la portada real (portada_album.jpeg) y las láminas del Mundial 2026 (laminas_jugadores/).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -93,7 +93,7 @@
           }
         },
         {
-          "name": "Subir portada de álbum",
+          "name": "Subir portada de álbum (portada_album.jpeg)",
           "request": {
             "method": "POST",
             "header": [
@@ -124,9 +124,9 @@
               { "key": "X-Usuario", "value": "{{usuario}}" }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/albumes/{{albumId}}?forzar=true",
+              "raw": "{{baseUrl}}/api/albumes/2?forzar=true",
               "host": ["{{baseUrl}}"],
-              "path": ["api", "albumes", "{{albumId}}"],
+              "path": ["api", "albumes", "2"],
               "query": [
                 { "key": "forzar", "value": "true" }
               ]
@@ -163,7 +163,7 @@
           }
         },
         {
-          "name": "Crear lámina",
+          "name": "Crear lámina (Vinícius Jr - BRA-07)",
           "request": {
             "method": "POST",
             "header": [
@@ -172,7 +172,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"codigo\": \"BRA-10\",\n  \"numeroOrden\": 25,\n  \"nombre\": \"Vinicius Jr\",\n  \"tipoLamina\": \"ESPECIAL\",\n  \"seccion\": \"Brasil\",\n  \"fechaLanzamiento\": \"2026-03-20\",\n  \"cantidad\": 2\n}"
+              "raw": "{\n  \"codigo\": \"BRA-07\",\n  \"numeroOrden\": 7,\n  \"nombre\": \"Vinícius Júnior\",\n  \"tipoLamina\": \"ESPECIAL\",\n  \"seccion\": \"Brasil\",\n  \"fechaLanzamiento\": \"2026-03-15\",\n  \"cantidad\": 2\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/albumes/{{albumId}}/laminas",
@@ -182,7 +182,7 @@
           }
         },
         {
-          "name": "Actualizar lámina",
+          "name": "Actualizar lámina (Lionel Messi - ARG-10)",
           "request": {
             "method": "PUT",
             "header": [
@@ -191,7 +191,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"codigo\": \"ARG-10\",\n  \"numeroOrden\": 10,\n  \"nombre\": \"Lionel Messi (Capitán)\",\n  \"tipoLamina\": \"DORADA\",\n  \"seccion\": \"Argentina\",\n  \"fechaLanzamiento\": \"2026-03-15\",\n  \"cantidad\": 1\n}"
+              "raw": "{\n  \"codigo\": \"ARG-10\",\n  \"numeroOrden\": 10,\n  \"nombre\": \"Lionel Messi (Capitán)\",\n  \"tipoLamina\": \"DORADA\",\n  \"seccion\": \"Argentina\",\n  \"fechaLanzamiento\": \"2026-03-15\",\n  \"cantidad\": 3\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/albumes/{{albumId}}/laminas/{{laminaId}}",
@@ -201,7 +201,7 @@
           }
         },
         {
-          "name": "Subir foto de lámina",
+          "name": "Subir foto de lámina (leo_messi.jpg)",
           "request": {
             "method": "POST",
             "header": [
@@ -239,16 +239,16 @@
           }
         },
         {
-          "name": "Eliminar lámina",
+          "name": "Eliminar lámina (BRA-07 id=11)",
           "request": {
             "method": "DELETE",
             "header": [
               { "key": "X-Usuario", "value": "{{usuario}}" }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/albumes/{{albumId}}/laminas/{{laminaId}}",
+              "raw": "{{baseUrl}}/api/albumes/{{albumId}}/laminas/11",
               "host": ["{{baseUrl}}"],
-              "path": ["api", "albumes", "{{albumId}}", "laminas", "{{laminaId}}"]
+              "path": ["api", "albumes", "{{albumId}}", "laminas", "11"]
             }
           }
         }
@@ -258,7 +258,7 @@
       "name": "03 - Funcionalidades Especiales",
       "item": [
         {
-          "name": "Carga masiva de láminas (/lote)",
+          "name": "Carga masiva de láminas (/lote - 6 jugadores Mundial 2026)",
           "request": {
             "method": "POST",
             "header": [
@@ -267,7 +267,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"modo\": \"CREAR_O_SUMAR\",\n  \"laminas\": [\n    {\n      \"codigo\": \"URU-01\",\n      \"numeroOrden\": 30,\n      \"nombre\": \"Escudo Uruguay\",\n      \"tipoLamina\": \"HOLOGRAFICA\",\n      \"seccion\": \"Uruguay\",\n      \"cantidad\": 0\n    },\n    {\n      \"codigo\": \"COL-10\",\n      \"numeroOrden\": 40,\n      \"nombre\": \"James Rodríguez\",\n      \"tipoLamina\": \"ESPECIAL\",\n      \"seccion\": \"Colombia\",\n      \"cantidad\": 3\n    }\n  ]\n}"
+              "raw": "{\n  \"modo\": \"CREAR_O_SUMAR\",\n  \"laminas\": [\n    {\n      \"codigo\": \"ENG-05\",\n      \"numeroOrden\": 5,\n      \"nombre\": \"Jude Bellingham\",\n      \"tipoLamina\": \"ESPECIAL\",\n      \"seccion\": \"Inglaterra\",\n      \"fechaLanzamiento\": \"2026-03-15\",\n      \"cantidad\": 1\n    },\n    {\n      \"codigo\": \"NOR-09\",\n      \"numeroOrden\": 9,\n      \"nombre\": \"Erling Haaland\",\n      \"tipoLamina\": \"DORADA\",\n      \"seccion\": \"Noruega\",\n      \"fechaLanzamiento\": \"2026-03-15\",\n      \"cantidad\": 3\n    },\n    {\n      \"codigo\": \"POR-07\",\n      \"numeroOrden\": 7,\n      \"nombre\": \"Cristiano Ronaldo\",\n      \"tipoLamina\": \"LIMITADA\",\n      \"seccion\": \"Portugal\",\n      \"fechaLanzamiento\": \"2026-03-15\",\n      \"cantidad\": 2\n    },\n    {\n      \"codigo\": \"BEL-17\",\n      \"numeroOrden\": 17,\n      \"nombre\": \"Kevin De Bruyne\",\n      \"tipoLamina\": \"ESPECIAL\",\n      \"seccion\": \"Bélgica\",\n      \"fechaLanzamiento\": \"2026-03-15\",\n      \"cantidad\": 1\n    },\n    {\n      \"codigo\": \"MAR-02\",\n      \"numeroOrden\": 2,\n      \"nombre\": \"Achraf Hakimi\",\n      \"tipoLamina\": \"COMUN\",\n      \"seccion\": \"Marruecos\",\n      \"fechaLanzamiento\": \"2026-03-15\",\n      \"cantidad\": 0\n    },\n    {\n      \"codigo\": \"USA-10\",\n      \"numeroOrden\": 10,\n      \"nombre\": \"Christian Pulisic\",\n      \"tipoLamina\": \"COMUN\",\n      \"seccion\": \"Estados Unidos\",\n      \"fechaLanzamiento\": \"2026-03-15\",\n      \"cantidad\": 0\n    }\n  ]\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/albumes/{{albumId}}/laminas/lote",
@@ -406,6 +406,76 @@
           }
         },
         {
+          "name": "400 - Actualizar álbum con nombre vacío",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"\",\n  \"fechaLanzamiento\": \"2026-06-01\",\n  \"tipoLaminas\": \"Comunes\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/albumes/3",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "albumes", "3"]
+            }
+          }
+        },
+        {
+          "name": "415 - Subir portada con archivo .txt",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "archivo",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/albumes/3/imagen",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "albumes", "3", "imagen"]
+            }
+          }
+        },
+        {
+          "name": "404 - Lámina inexistente en álbum",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/albumes/{{albumId}}/laminas/999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "albumes", "{{albumId}}", "laminas", "999"]
+            }
+          }
+        },
+        {
+          "name": "409 - Código de lámina duplicado (BRA-07)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"BRA-07\",\n  \"nombre\": \"Vinícius Júnior\",\n  \"tipoLamina\": \"ESPECIAL\",\n  \"cantidad\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/albumes/{{albumId}}/laminas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "albumes", "{{albumId}}", "laminas"]
+            }
+          }
+        },
+        {
           "name": "400 - Letras en campo numérico (cantidad: abc)",
           "request": {
             "method": "POST",
@@ -420,6 +490,54 @@
               "raw": "{{baseUrl}}/api/albumes/{{albumId}}/laminas",
               "host": ["{{baseUrl}}"],
               "path": ["api", "albumes", "{{albumId}}", "laminas"]
+            }
+          }
+        },
+        {
+          "name": "400 - Fecha de lámina anterior al álbum",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"ARG-10\",\n  \"numeroOrden\": 10,\n  \"nombre\": \"Lionel Messi\",\n  \"tipoLamina\": \"DORADA\",\n  \"seccion\": \"Argentina\",\n  \"fechaLanzamiento\": \"2025-01-01\",\n  \"cantidad\": 3\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/albumes/{{albumId}}/laminas/{{laminaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "albumes", "{{albumId}}", "laminas", "{{laminaId}}"]
+            }
+          }
+        },
+        {
+          "name": "404 - Eliminar lámina inexistente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/albumes/{{albumId}}/laminas/999",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "albumes", "{{albumId}}", "laminas", "999"]
+            }
+          }
+        },
+        {
+          "name": "400 - Carga masiva con códigos duplicados (rollback)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modo\": \"CREAR_O_SUMAR\",\n  \"laminas\": [\n    {\n      \"codigo\": \"ENG-05\",\n      \"nombre\": \"Jude Bellingham\",\n      \"tipoLamina\": \"ESPECIAL\",\n      \"cantidad\": 1\n    },\n    {\n      \"codigo\": \"eng-05\",\n      \"nombre\": \"Jude Bellingham Duplicado\",\n      \"tipoLamina\": \"ESPECIAL\",\n      \"cantidad\": 2\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/albumes/{{albumId}}/laminas/lote",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "albumes", "{{albumId}}", "laminas", "lote"]
             }
           }
         },
@@ -442,14 +560,51 @@
           }
         },
         {
+          "name": "415 - Subir foto de lámina con archivo .txt",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "archivo",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/albumes/{{albumId}}/laminas/{{laminaId}}/foto",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "albumes", "{{albumId}}", "laminas", "{{laminaId}}", "foto"]
+            }
+          }
+        },
+        {
+          "name": "400 - Auditoría con acción inválida",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auditoria?accion=INVALIDA",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auditoria"],
+              "query": [
+                { "key": "accion", "value": "INVALIDA" }
+              ]
+            }
+          }
+        },
+        {
           "name": "409 - Eliminar álbum con láminas sin forzar",
           "request": {
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/albumes/{{albumId}}",
+              "raw": "{{baseUrl}}/api/albumes/2",
               "host": ["{{baseUrl}}"],
-              "path": ["api", "albumes", "{{albumId}}"]
+              "path": ["api", "albumes", "2"]
             }
           }
         }

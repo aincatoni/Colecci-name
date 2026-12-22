@@ -244,7 +244,7 @@
           "albumId": 1
         },
         "multipart": {
-          "archivo": "portada.png (image/png)"
+          "archivo": "portada_album.jpeg (image/jpeg)"
         }
       },
       "requestEjemplo": null,
@@ -255,7 +255,7 @@
           "nombre": "Mundial 2026 — Edición Oficial",
           "editorial": "Panini",
           "descripcion": "Álbum oficial de selecciones participantes 2026",
-          "imagenUrl": "/uploads/albumes/a1b2c3d4-e5f6-4789-abcd-1234567890ab.png",
+          "imagenUrl": "/uploads/albumes/a1b2c3d4-e5f6-4789-abcd-1234567890ab.jpeg",
           "fechaLanzamiento": "2026-03-15",
           "tipoLaminas": "Comunes, Especiales y Holográficas",
           "version": 1,
@@ -394,33 +394,33 @@
         }
       },
       "requestEjemplo": {
-        "codigo": "ARG-10",
-        "numeroOrden": 10,
-        "nombre": "Lionel Messi",
-        "tipoLamina": "DORADA",
-        "seccion": "Argentina",
+        "codigo": "BRA-07",
+        "numeroOrden": 7,
+        "nombre": "Vinícius Júnior",
+        "tipoLamina": "ESPECIAL",
+        "seccion": "Brasil",
         "fechaLanzamiento": "2026-03-15",
-        "cantidad": 3
+        "cantidad": 2
       },
       "responseExito": {
         "status": 201,
         "body": {
-          "id": 1,
+          "id": 11,
           "albumId": 1,
           "albumNombre": "Mundial 2026 — Edición Oficial",
-          "codigo": "ARG-10",
-          "numeroOrden": 10,
-          "nombre": "Lionel Messi",
-          "tipoLamina": "DORADA",
-          "seccion": "Argentina",
+          "codigo": "BRA-07",
+          "numeroOrden": 7,
+          "nombre": "Vinícius Júnior",
+          "tipoLamina": "ESPECIAL",
+          "seccion": "Brasil",
           "fechaLanzamiento": "2026-03-15",
           "imagenUrl": null,
-          "cantidad": 3,
+          "cantidad": 2,
           "estado": "REPETIDA",
-          "cantidadRepetidas": 2,
+          "cantidadRepetidas": 1,
           "version": 0,
-          "creadoEn": "2026-12-18T20:00:00",
-          "actualizadoEn": "2026-12-18T20:00:00"
+          "creadoEn": "2026-12-22T12:55:00",
+          "actualizadoEn": "2026-12-22T12:55:00"
         }
       },
       "responseError": {
@@ -529,20 +529,57 @@
         "modo": "CREAR_O_SUMAR",
         "laminas": [
           {
-            "codigo": "ARG-10",
-            "numeroOrden": 10,
-            "nombre": "Lionel Messi",
+            "codigo": "ENG-05",
+            "numeroOrden": 5,
+            "nombre": "Jude Bellingham",
+            "tipoLamina": "ESPECIAL",
+            "seccion": "Inglaterra",
+            "fechaLanzamiento": "2026-03-15",
+            "cantidad": 1
+          },
+          {
+            "codigo": "NOR-09",
+            "numeroOrden": 9,
+            "nombre": "Erling Haaland",
             "tipoLamina": "DORADA",
-            "seccion": "Argentina",
+            "seccion": "Noruega",
             "fechaLanzamiento": "2026-03-15",
             "cantidad": 3
           },
           {
-            "codigo": "CHI-01",
-            "numeroOrden": 1,
-            "nombre": "Escudo Chile",
-            "tipoLamina": "HOLOGRAFICA",
-            "seccion": "Chile",
+            "codigo": "POR-07",
+            "numeroOrden": 7,
+            "nombre": "Cristiano Ronaldo",
+            "tipoLamina": "LIMITADA",
+            "seccion": "Portugal",
+            "fechaLanzamiento": "2026-03-15",
+            "cantidad": 2
+          },
+          {
+            "codigo": "BEL-17",
+            "numeroOrden": 17,
+            "nombre": "Kevin De Bruyne",
+            "tipoLamina": "ESPECIAL",
+            "seccion": "Bélgica",
+            "fechaLanzamiento": "2026-03-15",
+            "cantidad": 1
+          },
+          {
+            "codigo": "MAR-02",
+            "numeroOrden": 2,
+            "nombre": "Achraf Hakimi",
+            "tipoLamina": "COMUN",
+            "seccion": "Marruecos",
+            "fechaLanzamiento": "2026-03-15",
+            "cantidad": 0
+          },
+          {
+            "codigo": "USA-10",
+            "numeroOrden": 10,
+            "nombre": "Christian Pulisic",
+            "tipoLamina": "COMUN",
+            "seccion": "Estados Unidos",
+            "fechaLanzamiento": "2026-03-15",
             "cantidad": 0
           }
         ]
@@ -552,45 +589,45 @@
         "body": {
           "albumId": 1,
           "modo": "CREAR_O_SUMAR",
-          "totalProcesadas": 2,
-          "creadas": 2,
+          "totalProcesadas": 6,
+          "creadas": 6,
           "actualizadas": 0,
           "laminas": [
             {
-              "id": 1,
+              "id": 12,
               "albumId": 1,
               "albumNombre": "Mundial 2026 — Edición Oficial",
-              "codigo": "ARG-10",
-              "numeroOrden": 10,
-              "nombre": "Lionel Messi",
+              "codigo": "ENG-05",
+              "numeroOrden": 5,
+              "nombre": "Jude Bellingham",
+              "tipoLamina": "ESPECIAL",
+              "seccion": "Inglaterra",
+              "fechaLanzamiento": "2026-03-15",
+              "imagenUrl": null,
+              "cantidad": 1,
+              "estado": "TENIDA",
+              "cantidadRepetidas": 0,
+              "version": 0,
+              "creadoEn": "2026-12-22T12:55:00",
+              "actualizadoEn": "2026-12-22T12:55:00"
+            },
+            {
+              "id": 13,
+              "albumId": 1,
+              "albumNombre": "Mundial 2026 — Edición Oficial",
+              "codigo": "NOR-09",
+              "numeroOrden": 9,
+              "nombre": "Erling Haaland",
               "tipoLamina": "DORADA",
-              "seccion": "Argentina",
+              "seccion": "Noruega",
               "fechaLanzamiento": "2026-03-15",
               "imagenUrl": null,
               "cantidad": 3,
               "estado": "REPETIDA",
               "cantidadRepetidas": 2,
               "version": 0,
-              "creadoEn": "2026-12-18T20:23:00",
-              "actualizadoEn": "2026-12-18T20:23:00"
-            },
-            {
-              "id": 2,
-              "albumId": 1,
-              "albumNombre": "Mundial 2026 — Edición Oficial",
-              "codigo": "CHI-01",
-              "numeroOrden": 1,
-              "nombre": "Escudo Chile",
-              "tipoLamina": "HOLOGRAFICA",
-              "seccion": "Chile",
-              "fechaLanzamiento": null,
-              "imagenUrl": null,
-              "cantidad": 0,
-              "estado": "FALTANTE",
-              "cantidadRepetidas": 0,
-              "version": 0,
-              "creadoEn": "2026-12-18T20:23:00",
-              "actualizadoEn": "2026-12-18T20:23:00"
+              "creadoEn": "2026-12-22T12:55:00",
+              "actualizadoEn": "2026-12-22T12:55:00"
             }
           ]
         }
@@ -667,7 +704,7 @@
           "laminaId": 1
         },
         "multipart": {
-          "archivo": "alexis.png (image/png)"
+          "archivo": "leo_messi.jpg (image/jpeg)"
         }
       },
       "requestEjemplo": null,
@@ -677,19 +714,19 @@
           "id": 1,
           "albumId": 1,
           "albumNombre": "Mundial 2026 — Edición Oficial",
-          "codigo": "CHI-07",
-          "numeroOrden": 7,
-          "nombre": "Alexis Sánchez",
-          "tipoLamina": "ESPECIAL",
-          "seccion": "Chile",
-          "fechaLanzamiento": null,
-          "imagenUrl": "/uploads/laminas/f9e8d7c6-b5a4-4321-8765-0987654321fe.png",
-          "cantidad": 1,
-          "estado": "TENIDA",
-          "cantidadRepetidas": 0,
+          "codigo": "ARG-10",
+          "numeroOrden": 10,
+          "nombre": "Lionel Messi",
+          "tipoLamina": "DORADA",
+          "seccion": "Argentina",
+          "fechaLanzamiento": "2026-03-15",
+          "imagenUrl": "/uploads/laminas/f9e8d7c6-b5a4-4321-8765-0987654321fe.jpg",
+          "cantidad": 3,
+          "estado": "REPETIDA",
+          "cantidadRepetidas": 2,
           "version": 1,
           "creadoEn": "2026-12-18T20:00:00",
-          "actualizadoEn": "2026-12-18T20:27:00"
+          "actualizadoEn": "2026-12-22T12:55:00"
         }
       },
       "responseError": {
@@ -723,19 +760,19 @@
           "id": 1,
           "albumId": 1,
           "albumNombre": "Mundial 2026 — Edición Oficial",
-          "codigo": "CHI-07",
-          "numeroOrden": 7,
-          "nombre": "Alexis Sánchez",
-          "tipoLamina": "ESPECIAL",
-          "seccion": "Chile",
-          "fechaLanzamiento": null,
+          "codigo": "ARG-10",
+          "numeroOrden": 10,
+          "nombre": "Lionel Messi",
+          "tipoLamina": "DORADA",
+          "seccion": "Argentina",
+          "fechaLanzamiento": "2026-03-15",
           "imagenUrl": null,
-          "cantidad": 1,
-          "estado": "TENIDA",
-          "cantidadRepetidas": 0,
+          "cantidad": 3,
+          "estado": "REPETIDA",
+          "cantidadRepetidas": 2,
           "version": 2,
           "creadoEn": "2026-12-18T20:00:00",
-          "actualizadoEn": "2026-12-18T20:29:00"
+          "actualizadoEn": "2026-12-22T12:56:00"
         }
       },
       "responseError": {
