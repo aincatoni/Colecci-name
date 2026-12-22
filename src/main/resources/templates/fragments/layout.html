@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="only light">
+    <title th:text="${titulo} + ' | ColeccionaMe'">ColeccionaMe</title>
+    <link rel="preload" th:href="@{/fonts/poppins-latin-400.woff2}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <script th:src="@{/js/media-fallback.js}" defer></script>
+</head>
+<body>
+<header th:fragment="header" class="site-header">
+    <a href="#contenido-principal" class="skip-link visually-hidden">Saltar al contenido principal</a>
+    <div class="container header-inner">
+        <a th:href="@{/albumes}" class="brand">
+            <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <rect x="2" y="4" width="16" height="20" rx="4" fill="#cfe8dc" stroke="#5b5f8a" stroke-width="1.75"/>
+                <rect x="10" y="6" width="16" height="20" rx="4" fill="#ffffff" stroke="#5b5f8a" stroke-width="1.75"/>
+                <circle cx="18" cy="14" r="3" fill="#e8e9f3" stroke="#5b5f8a" stroke-width="1.5"/>
+                <path d="M14 21h8" stroke="#5b5f8a" stroke-width="1.75" stroke-linecap="round"/>
+            </svg>
+            <span>ColeccionaMe</span>
+        </a>
+        <nav aria-label="Navegación principal">
+            <ul class="nav-list">
+                <li>
+                    <a th:href="@{/albumes}"
+                       class="nav-link"
+                       th:attr="aria-current=${seccionActiva == 'albumes'} ? 'page' : null">Álbumes</a>
+                </li>
+                <li>
+                    <a th:href="@{/faltantes}"
+                       class="nav-link"
+                       th:attr="aria-current=${seccionActiva == 'faltantes'} ? 'page' : null">Faltantes</a>
+                </li>
+                <li>
+                    <a th:href="@{/repetidas}"
+                       class="nav-link"
+                       th:attr="aria-current=${seccionActiva == 'repetidas'} ? 'page' : null">Repetidas</a>
+                </li>
+                <li>
+                    <a th:href="@{/auditoria}"
+                       class="nav-link"
+                       th:attr="aria-current=${seccionActiva == 'auditoria'} ? 'page' : null">Auditoría</a>
+                </li>
+                <li>
+                    <a th:href="@{/swagger-ui.html}"
+                       class="nav-link nav-link-external"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <span>Swagger UI</span>
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                            <path d="M5 11 11 5M6 5h5v5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<div th:fragment="mensajes">
+    <div th:if="${mensajeExito}" class="alert alert-success" role="status" aria-live="polite">
+        <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="alert-body" th:text="${mensajeExito}">Operación exitosa</div>
+    </div>
+    <div th:if="${mensajeError}" class="alert alert-error" role="alert">
+        <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 8v5m0 3h.01" stroke-linecap="round"/>
+        </svg>
+        <div class="alert-body" th:text="${mensajeError}">Error</div>
+    </div>
+    <div th:if="${errorGlobal}" class="alert alert-error" role="alert">
+        <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 8v5m0 3h.01" stroke-linecap="round"/>
+        </svg>
+        <div class="alert-body" th:text="${errorGlobal}">Error global</div>
+    </div>
+</div>
+
+<footer th:fragment="footer" class="site-footer">
+    <div class="container">
+        <p>ColeccionaMe · Gestión de colecciones de láminas</p>
+    </div>
+</footer>
+</body>
+</html>

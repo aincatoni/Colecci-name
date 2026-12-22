@@ -136,12 +136,13 @@ class LaminaRepositoryTest {
         laminaRepository.saveAndFlush(crearLamina(album, "ARG-10", 10, "Lionel Messi", TipoLamina.DORADA, "Seleccion Argentina", 3));
         laminaRepository.saveAndFlush(crearLamina(album, "CHI-01", 1, "Escudo Chile", TipoLamina.HOLOGRAFICA, "Seleccion Chile", 0));
         laminaRepository.saveAndFlush(crearLamina(album, "CHI-07", null, "Alexis Sanchez", TipoLamina.COMUN, "Seleccion Chile", 1));
+        laminaRepository.saveAndFlush(crearLamina(album, "SIN-01", 99, "Sin Seccion", TipoLamina.COMUN, "   ", 1));
 
-        assertThat(laminaRepository.buscarConFiltros(album.getId(), null, null, null, null)).hasSize(3);
+        assertThat(laminaRepository.buscarConFiltros(album.getId(), null, null, null, null)).hasSize(4);
         assertThat(laminaRepository.buscarConFiltros(album.getId(), EstadoLamina.FALTANTE, null, null, null))
                 .extracting(Lamina::getCodigo).containsExactly("CHI-01");
         assertThat(laminaRepository.buscarConFiltros(album.getId(), EstadoLamina.TENIDA, null, null, null))
-                .extracting(Lamina::getCodigo).containsExactly("CHI-07");
+                .extracting(Lamina::getCodigo).containsExactly("SIN-01", "CHI-07");
         assertThat(laminaRepository.buscarConFiltros(album.getId(), EstadoLamina.REPETIDA, null, null, null))
                 .extracting(Lamina::getCodigo).containsExactly("ARG-10");
 
@@ -151,8 +152,13 @@ class LaminaRepositoryTest {
                 .extracting(Lamina::getCodigo).containsExactly("CHI-01", "CHI-07");
         assertThat(laminaRepository.buscarConFiltros(album.getId(), null, null, null, "messi"))
                 .extracting(Lamina::getCodigo).containsExactly("ARG-10");
+        assertThat(laminaRepository.buscarConFiltros(album.getId(), null, null, null, "argentina"))
+                .extracting(Lamina::getCodigo).containsExactly("ARG-10");
         assertThat(laminaRepository.buscarConFiltros(album.getId(), EstadoLamina.TENIDA, TipoLamina.COMUN, "CHILE", "chi-07"))
                 .extracting(Lamina::getCodigo).containsExactly("CHI-07");
+
+        assertThat(laminaRepository.findSeccionesDistintasPorAlbum(album.getId()))
+                .containsExactly("Seleccion Argentina", "Seleccion Chile");
     }
 
     private Album crearAlbum(String nombre) {

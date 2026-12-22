@@ -117,13 +117,13 @@ public interface LaminaRepository extends JpaRepository<Lamina, Long> {
 
     /**
      * Busca laminas de un album aplicando filtros opcionales combinados por estado derivado,
-     * tipo de lamina, seccion y texto libre en codigo o nombre.
+     * tipo de lamina, seccion y texto libre en codigo, nombre o seccion.
      *
      * @param albumId    identificador del album
      * @param estado     estado derivado opcional
      * @param tipoLamina tipo de lamina opcional
      * @param seccion    fragmento de seccion opcional
-     * @param q          texto de busqueda en codigo o nombre
+     * @param q          texto de busqueda en codigo, nombre o seccion
      * @return laminas filtradas ordenadas por numero de orden y luego ID
      */
     default List<Lamina> buscarConFiltros(Long albumId,
@@ -147,14 +147,14 @@ public interface LaminaRepository extends JpaRepository<Lamina, Long> {
 
     /**
      * Consulta JPQL interna que filtra por rango de {@code cantidad} (derivado de {@link EstadoLamina}),
-     * tipo de lamina, seccion y texto libre.
+     * tipo de lamina, seccion y texto libre en codigo, nombre o seccion.
      *
      * @param albumId     identificador del album
      * @param minCantidad cantidad minima inclusive opcional
      * @param maxCantidad cantidad maxima inclusive opcional
      * @param tipoLamina  tipo de lamina opcional
      * @param seccion     fragmento de seccion opcional
-     * @param q           texto de busqueda en codigo o nombre
+     * @param q           texto de busqueda en codigo, nombre o seccion
      * @return laminas filtradas ordenadas por numero de orden y luego ID
      */
     @Query("""
@@ -164,7 +164,7 @@ public interface LaminaRepository extends JpaRepository<Lamina, Long> {
               AND (:maxCantidad IS NULL OR l.cantidad <= :maxCantidad)
               AND (:tipoLamina IS NULL OR l.tipoLamina = :tipoLamina)
               AND (:seccion IS NULL OR :seccion = '' OR LOWER(COALESCE(l.seccion, '')) LIKE LOWER(CONCAT('%', :seccion, '%')))
-              AND (:q IS NULL OR :q = '' OR LOWER(l.codigo) LIKE LOWER(CONCAT('%', :q, '%')) OR LOWER(l.nombre) LIKE LOWER(CONCAT('%', :q, '%')))
+              AND (:q IS NULL OR :q = '' OR LOWER(l.codigo) LIKE LOWER(CONCAT('%', :q, '%')) OR LOWER(l.nombre) LIKE LOWER(CONCAT('%', :q, '%')) OR LOWER(COALESCE(l.seccion, '')) LIKE LOWER(CONCAT('%', :q, '%')))
             ORDER BY CASE WHEN l.numeroOrden IS NULL THEN 1 ELSE 0 END ASC, l.numeroOrden ASC, l.id ASC
             """)
     List<Lamina> buscarConFiltrosPorRangoCantidad(@Param("albumId") Long albumId,
@@ -173,4 +173,19 @@ public interface LaminaRepository extends JpaRepository<Lamina, Long> {
                                                   @Param("tipoLamina") TipoLamina tipoLamina,
                                                   @Param("seccion") String seccion,
                                                   @Param("q") String q);
+
+    /**
+     * Lista las secciones distintas no vacias presentes en un album.
+     *
+     * @param albumId identificador del album
+     * @return secciones distintas ordenadas alfabeticamente
+     */
+    @Query("""
+            SELECT DISTINCT l.seccion FROM Lamina l
+            WHERE l.album.id = :albumId
+              AND l.seccion IS NOT NULL
+              AND TRIM(l.seccion) <> ''
+            ORDER BY l.seccion ASC
+            """)
+    List<String> findSeccionesDistintasPorAlbum(@Param("albumId") Long albumId);
 }

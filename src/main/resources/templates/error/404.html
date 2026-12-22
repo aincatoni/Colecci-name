@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Recurso No Encontrado (404)')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="contenido-principal" class="container main-content" tabindex="-1">
+    <section class="status-card">
+        <span class="status-icon status-icon-warning" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-3.5-3.5M9 9l4 4m0-4-4 4" stroke-linecap="round"/>
+            </svg>
+        </span>
+
+        <span class="glass-chip glass-chip-mono">404 · Not Found</span>
+
+        <h1>Recurso no encontrado</h1>
+
+        <p class="status-card-desc"
+           th:text="${mensaje ?: 'El álbum, lámina o página solicitada no existe.'}">Mensaje</p>
+        <p class="route-pill" th:if="${ruta != null}" th:text="'Ruta: ' + ${ruta}"></p>
+
+        <div class="status-actions">
+            <a th:href="@{/albumes}" class="btn btn-primary">Volver a álbumes</a>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

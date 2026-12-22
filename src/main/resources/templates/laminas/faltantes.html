@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Láminas Faltantes')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="contenido-principal" class="container main-content" tabindex="-1">
+    <div th:if="${!esGlobal and album != null}" class="detail-header">
+        <a th:href="@{/albumes/{id}(id=${album.id})}"
+           class="icon-btn icon-btn-soft"
+           th:attr="aria-label='Volver a ' + ${album.nombre}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </a>
+        <div class="detail-header-title">
+            <h1 th:text="'Faltantes — ' + ${album.nombre}">Faltantes</h1>
+            <p class="detail-header-meta">Láminas con cantidad igual a 0 dentro de este álbum.</p>
+        </div>
+        <span class="detail-header-spacer" aria-hidden="true"></span>
+    </div>
+
+    <div th:if="${esGlobal or album == null}" class="page-header">
+        <div>
+            <h1>Láminas faltantes</h1>
+            <p class="page-subtitle">Listado consolidado de láminas por conseguir en todos los álbumes.</p>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+    <section class="kpi-grid" aria-label="Resumen de láminas faltantes">
+        <div class="kpi-card kpi-card--faltante">
+            <span class="kpi-value" th:text="${faltantes.totalFaltantes}">0</span>
+            <span class="kpi-label">Total faltantes</span>
+        </div>
+        <div class="kpi-card">
+            <span class="kpi-value" th:text="${esGlobal} ? 'Todos' : ${album.nombre}">Alcance</span>
+            <span class="kpi-label" th:text="${esGlobal} ? 'Todos los álbumes' : 'Álbum seleccionado'">Alcance</span>
+        </div>
+    </section>
+
+    <section aria-label="Tabla de láminas faltantes">
+        <div th:if="${#lists.isEmpty(faltantes.laminas)}" class="card empty-state">
+            <p class="text-muted">¡Felicidades! No tienes láminas faltantes en esta vista.</p>
+        </div>
+
+        <div th:if="${!#lists.isEmpty(faltantes.laminas)}"
+             class="table-wrapper"
+             tabindex="0"
+             role="region"
+             aria-labelledby="caption-faltantes">
+            <table class="data-table">
+                <caption id="caption-faltantes" class="visually-hidden">Listado de láminas con cantidad igual a 0</caption>
+                <thead>
+                <tr>
+                    <th scope="col">Lámina</th>
+                    <th scope="col" th:if="${esGlobal}">Álbum</th>
+                    <th scope="col">Tipo</th>
+                    <th scope="col">Sección</th>
+                    <th scope="col">Acción rápida</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="item : ${faltantes.laminas}">
+                    <th scope="row">
+                        <div class="table-lamina-cell">
+                            <span class="table-thumb"
+                                  th:classappend="${item.tipoLamina != null} ? ' tipo-' + ${#strings.toLowerCase(item.tipoLamina.name())} : ' tipo-comun'"
+                                  aria-hidden="true">
+                                <img th:if="${!#strings.isEmpty(item.imagenUrl)}"
+                                     th:src="@{${item.imagenUrl}}"
+                                     alt=""
+                                     width="36"
+                                     height="48"
+                                     loading="lazy"
+                                     data-fallback-media>
+
+                            </span>
+                            <div class="table-lamina-text">
+                                <span class="table-lamina-name" th:text="${item.nombre}">Nombre</span>
+                                <span class="table-lamina-code" th:text="${item.codigo}">COD</span>
+                            </div>
+                        </div>
+                    </th>
+                    <td th:if="${esGlobal}" data-label="Álbum">
+                        <a th:href="@{/albumes/{id}(id=${item.albumId})}" th:text="${item.albumNombre}">Álbum</a>
+                    </td>
+                    <td data-label="Tipo">
+                        <span class="badge"
+                              th:classappend="${item.tipoLamina != null} ? ' badge-tipo-' + ${#strings.toLowerCase(item.tipoLamina.name())} : ' badge-neutro'"
+                              th:text="${item.tipoLamina}">COMUN</span>
+                    </td>
+                    <td data-label="Sección" th:text="${item.seccion != null} ? ${item.seccion} : '—'">—</td>
+                    <td data-label="Acción rápida">
+                        <form th:action="@{/albumes/{albumId}/laminas/{laminaId}/cantidad(albumId=${item.albumId},laminaId=${item.id})}" method="post">
+                            <input type="hidden" name="delta" value="1">
+                            <input type="hidden" name="retorno" th:value="${retornoVista}">
+                            <button type="submit" class="btn btn-sm">
+                                +1 Conseguida <span class="visually-hidden" th:text="${item.codigo}">lámina</span>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

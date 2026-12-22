@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Láminas Repetidas')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="contenido-principal" class="container main-content" tabindex="-1">
+    <div th:if="${!esGlobal and album != null}" class="detail-header">
+        <a th:href="@{/albumes/{id}(id=${album.id})}"
+           class="icon-btn icon-btn-soft"
+           th:attr="aria-label='Volver a ' + ${album.nombre}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </a>
+        <div class="detail-header-title">
+            <h1 th:text="'Repetidas — ' + ${album.nombre}">Repetidas</h1>
+            <p class="detail-header-meta">Ejemplares con cantidad mayor o igual a 2 en este álbum.</p>
+        </div>
+        <span class="detail-header-spacer" aria-hidden="true"></span>
+    </div>
+
+    <div th:if="${esGlobal or album == null}" class="page-header">
+        <div>
+            <h1>Láminas repetidas</h1>
+            <p class="page-subtitle">Control de ejemplares disponibles para intercambio en todos los álbumes.</p>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+    <section class="kpi-grid" aria-label="Resumen de láminas repetidas">
+        <div class="kpi-card kpi-card--repetida">
+            <span class="kpi-value" th:text="${repetidas.totalEjemplaresRepetidos}">0</span>
+            <span class="kpi-label">Total ejemplares repetidos</span>
+        </div>
+        <div class="kpi-card">
+            <span class="kpi-value" th:text="${repetidas.totalLaminasRepetidas}">0</span>
+            <span class="kpi-label">Láminas distintas</span>
+        </div>
+        <div class="kpi-card kpi-card--primary">
+            <span class="kpi-value" th:text="${esGlobal} ? 'Todos' : ${album.nombre}">Alcance</span>
+            <span class="kpi-label" th:text="${esGlobal} ? 'Todos los álbumes' : 'Álbum seleccionado'">Alcance</span>
+        </div>
+    </section>
+
+    <section aria-label="Tabla de láminas repetidas">
+        <div th:if="${#lists.isEmpty(repetidas.laminas)}" class="card empty-state">
+            <p class="text-muted">No hay láminas repetidas registradas en esta vista.</p>
+        </div>
+
+        <div th:if="${!#lists.isEmpty(repetidas.laminas)}"
+             class="table-wrapper"
+             tabindex="0"
+             role="region"
+             aria-labelledby="caption-repetidas">
+            <table class="data-table">
+                <caption id="caption-repetidas" class="visually-hidden">Listado de láminas con cantidad mayor o igual a 2</caption>
+                <thead>
+                <tr>
+                    <th scope="col">Lámina</th>
+                    <th scope="col" th:if="${esGlobal}">Álbum</th>
+                    <th scope="col">Tipo</th>
+                    <th scope="col">Repetidas</th>
+                    <th scope="col">Cantidad</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="item : ${repetidas.laminas}">
+                    <th scope="row">
+                        <div class="table-lamina-cell">
+                            <span class="table-thumb"
+                                  th:classappend="${item.tipoLamina != null} ? ' tipo-' + ${#strings.toLowerCase(item.tipoLamina.name())} : ' tipo-comun'"
+                                  aria-hidden="true">
+                                <img th:if="${!#strings.isEmpty(item.imagenUrl)}"
+                                     th:src="@{${item.imagenUrl}}"
+                                     alt=""
+                                     width="36"
+                                     height="48"
+                                     loading="lazy"
+                                     data-fallback-media>
+
+                            </span>
+                            <div class="table-lamina-text">
+                                <span class="table-lamina-name" th:text="${item.nombre}">Nombre</span>
+                                <span class="table-lamina-code" th:text="${item.codigo}">COD</span>
+                            </div>
+                        </div>
+                    </th>
+                    <td th:if="${esGlobal}" data-label="Álbum">
+                        <a th:href="@{/albumes/{id}(id=${item.albumId})}" th:text="${item.albumNombre}">Álbum</a>
+                    </td>
+                    <td data-label="Tipo">
+                        <span class="badge"
+                              th:classappend="${item.tipoLamina != null} ? ' badge-tipo-' + ${#strings.toLowerCase(item.tipoLamina.name())} : ' badge-neutro'"
+                              th:text="${item.tipoLamina}">COMUN</span>
+                    </td>
+                    <td data-label="Repetidas">
+                        <span class="badge badge-repetida" th:text="'+' + ${item.cantidadRepetidas}">+1</span>
+                    </td>
+                    <td data-label="Cantidad">
+                        <div class="qty-stepper">
+                            <form th:action="@{/albumes/{albumId}/laminas/{laminaId}/cantidad(albumId=${item.albumId},laminaId=${item.id})}" method="post">
+                                <input type="hidden" name="delta" value="-1">
+                                <input type="hidden" name="retorno" th:value="${retornoVista}">
+                                <button type="submit"
+                                        class="qty-stepper-btn"
+                                        th:attr="aria-label='Restar una repetida de ' + ${item.codigo}">−</button>
+                            </form>
+                            <span class="qty-stepper-value" th:text="${item.cantidadTotal}">2</span>
+                            <form th:action="@{/albumes/{albumId}/laminas/{laminaId}/cantidad(albumId=${item.albumId},laminaId=${item.id})}" method="post">
+                                <input type="hidden" name="delta" value="1">
+                                <input type="hidden" name="retorno" th:value="${retornoVista}">
+                                <button type="submit"
+                                        class="qty-stepper-btn"
+                                        th:attr="aria-label='Sumar una repetida de ' + ${item.codigo}">+</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mis Álbumes')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="contenido-principal" class="container main-content" tabindex="-1">
+    <div class="page-header">
+        <div>
+            <h1>Mis álbumes</h1>
+            <p class="page-subtitle">Busca un álbum por nombre o editorial y revisa tu avance.</p>
+        </div>
+        <a th:href="@{/albumes/nuevo}" class="btn btn-primary">+ Nuevo álbum</a>
+    </div>
+
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+    <div class="dashboard-toolbar">
+        <search>
+            <form th:action="@{/albumes}" method="get" class="search-form">
+                <div class="search-field">
+                    <label for="filtro-nombre" class="visually-hidden">Buscar álbum por nombre o editorial</label>
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m20 20-3.5-3.5" stroke-linecap="round"/>
+                    </svg>
+                    <input type="search"
+                           id="filtro-nombre"
+                           name="nombre"
+                           class="form-control search-input"
+                           th:value="${nombreFiltro}"
+                           placeholder="Nombre o editorial">
+                </div>
+                <button type="submit" class="icon-btn icon-btn-primary" aria-label="Buscar álbumes">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M10 15v4" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <a th:if="${nombreFiltro != null and !#strings.isEmpty(nombreFiltro)}"
+                   th:href="@{/albumes}"
+                   class="btn btn-ghost btn-sm">Limpiar</a>
+            </form>
+        </search>
+    </div>
+
+    <section aria-label="Listado de álbumes">
+        <div th:if="${#lists.isEmpty(albumes)}" class="card empty-state">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <rect x="10" y="14" width="32" height="40" rx="8" fill="#cfe3e2"/>
+                <rect x="22" y="10" width="32" height="40" rx="8" fill="#e8e9f3" stroke="#5b5f8a" stroke-width="2"/>
+                <circle cx="38" cy="27" r="6" fill="#ffffff" stroke="#5b5f8a" stroke-width="2"/>
+                <path d="M30 40h16" stroke="#5b5f8a" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div>
+                <h2>Sin álbumes registrados</h2>
+                <p class="text-muted">No se encontraron álbumes con los criterios actuales. Crea tu primera colección para empezar.</p>
+            </div>
+            <a th:href="@{/albumes/nuevo}" class="btn btn-primary">+ Nuevo álbum</a>
+        </div>
+
+        <div th:if="${!#lists.isEmpty(albumes)}" class="grid-albumes">
+            <article th:each="album : ${albumes}" class="album-card">
+                <div class="album-cover">
+                    <img th:if="${!#strings.isEmpty(album.imagenUrl)}"
+                         th:src="@{${album.imagenUrl}}"
+                         th:alt="'Portada de ' + ${album.nombre}"
+                         width="400"
+                         height="300"
+                         loading="lazy"
+                         data-fallback-media>
+                    <div class="media-placeholder-album"
+                         data-media-placeholder
+                         th:hidden="${!#strings.isEmpty(album.imagenUrl)}"
+                         aria-hidden="true">
+                        <svg class="media-placeholder-album-icon"
+                             viewBox="0 0 64 64"
+                             width="56"
+                             height="56"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2.25"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             focusable="false"
+                             aria-hidden="true">
+                            <rect x="12" y="8" width="40" height="48" rx="6"/>
+                            <path d="M21 8v48"/>
+                            <rect x="27" y="18" width="18" height="14" rx="2.5"/>
+                            <path d="M27 40h18M27 46h11"/>
+                        </svg>
+                        <span class="media-placeholder-album-editorial"
+                              th:text="${!#strings.isEmpty(album.editorial) ? album.editorial : 'ÁLBUM'}">ÁLBUM</span>
+                    </div>
+
+                    <div class="card-overlay-top">
+                        <span class="glass-chip glass-chip--dot"
+                              th:classappend="${album.resumen.porcentajeCompletado >= 100} ? ' glass-chip--tenida' : ''"
+                              th:text="${album.resumen.porcentajeCompletado} + '%'">0%</span>
+
+                        <div class="album-card-actions">
+                            <a th:href="@{/albumes/{id}/editar(id=${album.id})}"
+                               class="icon-btn icon-btn-glass"
+                               th:attr="aria-label='Editar ' + ${album.nombre}">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                                    <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span class="visually-hidden" th:text="'Editar ' + ${album.nombre}">Editar</span>
+                            </a>
+                            <a th:href="@{/albumes/{id}/eliminar(id=${album.id})}"
+                               class="icon-btn icon-btn-glass icon-btn-danger"
+                               th:attr="aria-label='Eliminar ' + ${album.nombre}">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                                    <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <span class="visually-hidden" th:text="'Eliminar ' + ${album.nombre}">Eliminar</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="album-card-body">
+                    <h2 class="album-card-title">
+                        <a th:href="@{/albumes/{id}(id=${album.id})}"
+                           class="stretched-link"
+                           th:text="${album.nombre}">Nombre del álbum</a>
+                    </h2>
+
+                    <p class="album-card-meta">
+                        <span th:text="${album.editorial != null ? album.editorial : 'Edición'}">Editorial</span>
+                        <span> · </span>
+                        <span th:text="${album.fechaLanzamiento != null ? #temporals.year(album.fechaLanzamiento) : '—'}">2026</span>
+                    </p>
+
+                    <div class="album-progress-inline">
+                        <div class="progress-wrap" aria-hidden="true">
+                            <div class="progress-fill"
+                                 th:classappend="${album.resumen.porcentajeCompletado >= 100} ? ' progress-fill--complete' : ''"
+                                 th:style="'width:' + ${album.resumen.porcentajeCompletado} + '%'"></div>
+                        </div>
+                        <span class="album-progress-fraction"
+                              th:text="${album.resumen.tenidas} + '/' + ${album.resumen.totalLaminas}">0/0</span>
+                    </div>
+
+                    <p class="album-card-metrics">
+                        <span th:text="${album.resumen.tenidas} + ' tenidas'">0 tenidas</span>
+                        <span> · </span>
+                        <span th:text="${album.resumen.faltantes} + ' faltan'">0 faltan</span>
+                        <span> · </span>
+                        <span th:text="${album.resumen.totalEjemplaresRepetidos} + ' rep.'">0 rep.</span>
+                    </p>
+                </div>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

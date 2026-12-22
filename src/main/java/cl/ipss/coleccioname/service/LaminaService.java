@@ -53,7 +53,7 @@ public class LaminaService {
      * @param estado     estado derivado opcional
      * @param tipoLamina tipo de lamina opcional
      * @param seccion    fragmento de seccion opcional
-     * @param q          texto de busqueda en codigo o nombre
+     * @param q          texto de busqueda en codigo, nombre o seccion
      * @return laminas coincidentes
      */
     @Transactional(readOnly = true)
@@ -72,6 +72,23 @@ public class LaminaService {
         );
         return laminas.stream()
                 .map(lamina -> LaminaResponse.fromEntity(lamina, album.getNombre()))
+                .toList();
+    }
+
+    /**
+     * Lista las secciones distintas presentes en un album para poblar el selector de filtros.
+     *
+     * @param albumId identificador del album
+     * @return secciones distintas ordenadas sin distinguir mayusculas
+     */
+    @Transactional(readOnly = true)
+    public List<String> listarSeccionesPorAlbum(Long albumId) {
+        buscarAlbumObligatorio(albumId);
+        return laminaRepository.findSeccionesDistintasPorAlbum(albumId).stream()
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .distinct()
+                .sorted(String.CASE_INSENSITIVE_ORDER)
                 .toList();
     }
 

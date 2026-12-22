@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Conflicto de Negocio (409)')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="contenido-principal" class="container main-content" tabindex="-1">
+    <section class="status-card">
+        <span class="status-icon status-icon-danger" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M12 9v4m0 4h.01M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </span>
+
+        <span class="glass-chip glass-chip-mono">409 · Conflict</span>
+
+        <h1>Conflicto en la operación</h1>
+
+        <p class="status-card-desc"
+           th:text="${mensaje ?: 'La operación entra en conflicto con el estado actual de los datos.'}">Mensaje</p>
+        <p class="route-pill" th:if="${ruta != null}" th:text="'Ruta: ' + ${ruta}"></p>
+
+        <div class="status-actions">
+            <a th:href="@{/albumes}" class="btn btn-primary">Volver a álbumes</a>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

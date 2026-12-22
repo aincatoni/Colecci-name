@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Eliminar Lámina')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="contenido-principal" class="container main-content" tabindex="-1">
+    <section class="status-card">
+        <span class="status-icon status-icon-danger" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M12 9v4m0 4h.01M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </span>
+
+        <span class="badge badge-faltante">Confirmación requerida</span>
+
+        <h1 th:text="'¿Eliminar ' + ${lamina.codigo} + ' — ' + ${lamina.nombre} + '?'">Confirmar eliminación de lámina</h1>
+
+        <p class="status-card-desc"
+           th:text="'Álbum: ' + ${album.nombre} + ' · Cantidad actual: ' + ${lamina.cantidad}">Álbum</p>
+
+        <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+        <form th:action="@{/albumes/{albumId}/laminas/{laminaId}/eliminar(albumId=${album.id},laminaId=${lamina.id})}" method="post">
+            <div class="status-actions">
+                <a th:href="@{/albumes/{id}(id=${album.id})}" class="btn">Cancelar</a>
+                <button type="submit" class="btn btn-danger">Eliminar lámina</button>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

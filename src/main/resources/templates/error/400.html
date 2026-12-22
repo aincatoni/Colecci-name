@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Solicitud Inválida (400)')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="contenido-principal" class="container main-content" tabindex="-1">
+    <section class="status-card">
+        <span class="status-icon status-icon-warning" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 8v5m0 3h.01" stroke-linecap="round"/>
+            </svg>
+        </span>
+
+        <span class="glass-chip glass-chip-mono">400 · Bad Request</span>
+
+        <h1>Solicitud inválida</h1>
+
+        <p class="status-card-desc"
+           th:text="${mensaje ?: 'Los datos o parámetros enviados no tienen un formato válido.'}">Mensaje</p>
+        <p class="route-pill" th:if="${ruta != null}" th:text="'Ruta: ' + ${ruta}"></p>
+
+        <div class="status-actions">
+            <a th:href="@{/albumes}" class="btn btn-primary">Volver a álbumes</a>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

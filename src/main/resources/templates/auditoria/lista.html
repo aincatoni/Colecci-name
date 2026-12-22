@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Auditoría en Tiempo Real')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="contenido-principal" class="container main-content" tabindex="-1">
+    <div class="page-header">
+        <div>
+            <h1>Bitácora de auditoría</h1>
+            <p class="page-subtitle">Registro cronológico en tiempo real de cambios realizados vía Web MVC y API REST.</p>
+        </div>
+        <span class="badge badge-neutro">Eventos: <strong th:text="${#lists.size(eventos)}">0</strong></span>
+    </div>
+
+    <search>
+        <form th:action="@{/auditoria}" method="get" class="audit-filter-form">
+            <div class="audit-filter-group">
+                <label for="filtro-entidad">Entidad</label>
+                <select id="filtro-entidad" name="entidad" class="form-control filter-control">
+                    <option value="">Todas</option>
+                    <option value="Album" th:selected="${entidadFiltro == 'Album'}">Album</option>
+                    <option value="Lamina" th:selected="${entidadFiltro == 'Lamina'}">Lamina</option>
+                </select>
+            </div>
+            <div class="audit-filter-group">
+                <label for="filtro-accion">Acción</label>
+                <select id="filtro-accion" name="accion" class="form-control filter-control">
+                    <option value="">Todas</option>
+                    <option th:each="acc : ${acciones}"
+                            th:value="${acc}"
+                            th:text="${acc}"
+                            th:selected="${acc == accionFiltro}"></option>
+                </select>
+            </div>
+            <div class="audit-filter-group">
+                <label for="filtro-album">Álbum</label>
+                <select id="filtro-album" name="albumId" class="form-control filter-control">
+                    <option value="">Todos</option>
+                    <option th:each="alb : ${albumes}"
+                            th:value="${alb.id}"
+                            th:text="${alb.nombre}"
+                            th:selected="${alb.id == albumIdFiltro}"></option>
+                </select>
+            </div>
+            <div class="actions-row">
+                <button type="submit" class="icon-btn icon-btn-primary" aria-label="Filtrar eventos">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M10 15v4" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <a th:if="${!#strings.isEmpty(entidadFiltro) or accionFiltro != null or albumIdFiltro != null}"
+                   th:href="@{/auditoria}"
+                   class="btn btn-ghost btn-sm">Limpiar</a>
+            </div>
+        </form>
+    </search>
+
+    <section aria-label="Eventos de auditoría">
+        <div th:if="${#lists.isEmpty(eventos)}" class="card empty-state">
+            <p class="text-muted">No hay eventos de auditoría que coincidan con los filtros seleccionados.</p>
+        </div>
+
+        <div th:if="${!#lists.isEmpty(eventos)}"
+             class="table-wrapper"
+             tabindex="0"
+             role="region"
+             aria-labelledby="caption-auditoria">
+            <table class="data-table">
+                <caption id="caption-auditoria" class="visually-hidden">Registro cronológico de operaciones del sistema</caption>
+                <thead>
+                <tr>
+                    <th scope="col">Fecha y hora</th>
+                    <th scope="col">Acción</th>
+                    <th scope="col">Entidad</th>
+                    <th scope="col">Origen</th>
+                    <th scope="col">Usuario</th>
+                    <th scope="col">Detalle anterior</th>
+                    <th scope="col">Detalle nuevo</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="ev : ${eventos}">
+                    <th scope="row"
+                        class="audit-date mono tabular-nums text-muted"
+                        th:text="${#temporals.format(ev.fechaHora, 'yyyy-MM-dd HH:mm:ss')}">2026-01-01 00:00:00</th>
+                    <td data-label="Acción">
+                        <span class="badge"
+                              th:classappend="${ev.accion != null} ? ' badge-accion-' + ${#strings.toLowerCase(ev.accion.name())} : ' badge-neutro'"
+                              th:text="${ev.accion}">CREAR</span>
+                    </td>
+                    <td data-label="Entidad"
+                        th:text="${ev.entidad} + (${ev.entidadId != null} ? ' #' + ${ev.entidadId} : '')">Album</td>
+                    <td data-label="Origen">
+                        <span class="badge"
+                              th:classappend="${ev.origen != null} ? ' badge-origen-' + ${#strings.toLowerCase(ev.origen)} : ' badge-neutro'"
+                              th:text="${ev.origen}">WEB</span>
+                    </td>
+                    <td data-label="Usuario" th:text="${ev.usuarioResponsable}">coleccionista</td>
+                    <td data-label="Detalle anterior" class="text-muted" th:text="${ev.detalleAnterior != null} ? ${ev.detalleAnterior} : '—'">—</td>
+                    <td data-label="Detalle nuevo" th:text="${ev.detalleNuevo != null} ? ${ev.detalleNuevo} : '—'">—</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

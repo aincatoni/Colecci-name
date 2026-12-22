@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Eliminar Álbum')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="contenido-principal" class="container main-content" tabindex="-1">
+    <section class="status-card">
+        <span class="status-icon status-icon-danger" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M12 9v4m0 4h.01M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </span>
+
+        <span class="badge badge-faltante">Confirmación requerida</span>
+
+        <h1 th:text="'¿Eliminar ' + ${album.nombre} + '?'">Confirmar eliminación de álbum</h1>
+
+        <p class="status-card-desc">
+            Láminas asociadas actualmente:
+            <strong class="tabular-nums" th:text="${album.resumen.totalLaminas}">0</strong>.
+        </p>
+
+        <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+        <div th:if="${requiereForzar}" class="alert alert-warning" role="status">
+            <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M12 9v4m0 4h.01M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="alert-body">
+                Este álbum posee láminas asociadas. Si confirmas el borrado forzado, se eliminarán también todas sus láminas y fotos locales.
+            </div>
+        </div>
+
+        <form th:action="@{/albumes/{id}/eliminar(id=${album.id})}" method="post">
+            <div th:if="${requiereForzar}" class="checkbox-option mb-md">
+                <input type="checkbox" id="forzar" name="forzar" value="true">
+                <label for="forzar">Confirmo eliminar el álbum y todas sus láminas asociadas</label>
+            </div>
+
+            <div class="status-actions">
+                <a th:href="@{/albumes/{id}(id=${album.id})}" class="btn">Cancelar</a>
+                <button type="submit" class="btn btn-danger">Eliminar álbum</button>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

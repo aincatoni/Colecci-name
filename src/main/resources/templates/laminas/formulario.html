@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${modoEdicion} ? 'Editar Lámina' : 'Nueva Lámina')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="contenido-principal" class="container main-content" tabindex="-1">
+    <div class="form-card">
+        <div class="form-card-header">
+            <a th:href="@{/albumes/{id}(id=${album.id})}"
+               class="icon-btn icon-btn-soft"
+               th:attr="aria-label='Volver a ' + ${album.nombre}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+            <div>
+                <h1 th:text="${modoEdicion} ? 'Editar lámina' : 'Agregar lámina'">Formulario de lámina</h1>
+                <p class="form-card-subtitle" th:text="'Álbum: ' + ${album.nombre}">Álbum</p>
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+        <form th:action="${modoEdicion} ? @{/albumes/{albumId}/laminas/{laminaId}(albumId=${album.id},laminaId=${laminaId})} : @{/albumes/{albumId}/laminas(albumId=${album.id})}"
+              th:object="${laminaRequest}"
+              method="post"
+              enctype="multipart/form-data"
+              novalidate>
+
+            <div class="form-section">
+                <h2 class="form-section-title">Identificación y colección</h2>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="codigo">Código de la lámina <span aria-hidden="true">*</span></label>
+                        <input type="text"
+                               id="codigo"
+                               th:field="*{codigo}"
+                               class="form-control"
+                               required
+                               autocorrect="off"
+                               autocapitalize="characters"
+                               spellcheck="false"
+                               th:attr="aria-invalid=${#fields.hasErrors('codigo')} ? 'true' : null,
+                                        aria-describedby=${#fields.hasErrors('codigo')} ? 'codigo-error' : 'codigo-help'">
+                        <span id="codigo-help" class="field-hint">Ejemplo: ARG-10 o CHI01 (letras, números, guion y guion bajo).</span>
+                        <span id="codigo-error" class="field-error" th:if="${#fields.hasErrors('codigo')}" th:errors="*{codigo}"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="numeroOrden">Número de orden</label>
+                        <input type="number"
+                               id="numeroOrden"
+                               th:field="*{numeroOrden}"
+                               class="form-control"
+                               min="1"
+                               th:attr="aria-invalid=${#fields.hasErrors('numeroOrden')} ? 'true' : null,
+                                        aria-describedby=${#fields.hasErrors('numeroOrden')} ? 'orden-error' : null">
+                        <span id="orden-error" class="field-error" th:if="${#fields.hasErrors('numeroOrden')}" th:errors="*{numeroOrden}"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="nombre">Nombre o descripción <span aria-hidden="true">*</span></label>
+                    <input type="text"
+                           id="nombre"
+                           th:field="*{nombre}"
+                           class="form-control"
+                           required
+                           minlength="2"
+                           maxlength="120"
+                           th:attr="aria-invalid=${#fields.hasErrors('nombre')} ? 'true' : null,
+                                    aria-describedby=${#fields.hasErrors('nombre')} ? 'nombre-error' : null">
+                    <span id="nombre-error" class="field-error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="tipoLamina">Tipo de lámina <span aria-hidden="true">*</span></label>
+                        <select id="tipoLamina"
+                                th:field="*{tipoLamina}"
+                                class="form-control"
+                                required
+                                th:attr="aria-invalid=${#fields.hasErrors('tipoLamina')} ? 'true' : null,
+                                         aria-describedby=${#fields.hasErrors('tipoLamina')} ? 'tipo-error' : null">
+                            <option th:each="t : ${tipos}" th:value="${t}" th:text="${t}"></option>
+                        </select>
+                        <span id="tipo-error" class="field-error" th:if="${#fields.hasErrors('tipoLamina')}" th:errors="*{tipoLamina}"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cantidad">Cantidad poseída <span aria-hidden="true">*</span></label>
+                        <input type="number"
+                               id="cantidad"
+                               th:field="*{cantidad}"
+                               class="form-control"
+                               min="0"
+                               required
+                               th:attr="aria-invalid=${#fields.hasErrors('cantidad')} ? 'true' : null,
+                                        aria-describedby=${#fields.hasErrors('cantidad')} ? 'cantidad-error' : 'cantidad-help'">
+                        <span id="cantidad-help" class="field-hint">0 = Faltante, 1 = Tenida, 2 o más = Repetida.</span>
+                        <span id="cantidad-error" class="field-error" th:if="${#fields.hasErrors('cantidad')}" th:errors="*{cantidad}"></span>
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="seccion">Sección</label>
+                        <input type="text"
+                               id="seccion"
+                               th:field="*{seccion}"
+                               class="form-control"
+                               maxlength="80"
+                               th:attr="aria-invalid=${#fields.hasErrors('seccion')} ? 'true' : null,
+                                        aria-describedby=${#fields.hasErrors('seccion')} ? 'seccion-error' : null">
+                        <span id="seccion-error" class="field-error" th:if="${#fields.hasErrors('seccion')}" th:errors="*{seccion}"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fechaLanzamiento">Fecha de lanzamiento</label>
+                        <input type="date"
+                               id="fechaLanzamiento"
+                               th:field="*{fechaLanzamiento}"
+                               class="form-control"
+                               th:attr="aria-invalid=${#fields.hasErrors('fechaLanzamiento')} ? 'true' : null,
+                                        aria-describedby=${#fields.hasErrors('fechaLanzamiento')} ? 'fecha-error' : 'fecha-help'">
+                        <span id="fecha-help" class="field-hint" th:text="'Igual o posterior a ' + ${album.fechaLanzamiento} + '.'"></span>
+                        <span id="fecha-error" class="field-error" th:if="${#fields.hasErrors('fechaLanzamiento')}" th:errors="*{fechaLanzamiento}"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2 class="form-section-title">Foto de la lámina</h2>
+
+                <div th:if="${modoEdicion and lamina != null and lamina.imagenUrl != null}" class="media-preview-box">
+                    <img th:src="@{${lamina.imagenUrl}}"
+                         th:alt="'Foto actual de lámina ' + ${lamina.codigo}"
+                         class="media-preview-lamina"
+                         width="84"
+                         height="112">
+                    <div>
+                        <p class="form-section-title" th:text="${lamina.codigo} + ' — Foto actual'">Foto actual</p>
+                        <p class="field-hint">Proporción 3:4 optimizada para retrato. Puedes reemplazarla o marcar la opción para quitarla.</p>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="eliminarFoto" name="eliminarFoto" value="true">
+                            <label for="eliminarFoto">Eliminar foto actual de esta lámina</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="imagenUrl">URL de foto (opcional)</label>
+                    <input type="url"
+                           id="imagenUrl"
+                           th:field="*{imagenUrl}"
+                           class="form-control"
+                           autocorrect="off"
+                           autocapitalize="none"
+                           spellcheck="false"
+                           th:attr="aria-invalid=${#fields.hasErrors('imagenUrl')} ? 'true' : null,
+                                    aria-describedby=${#fields.hasErrors('imagenUrl')} ? 'url-error' : null">
+                    <span id="url-error" class="field-error" th:if="${#fields.hasErrors('imagenUrl')}" th:errors="*{imagenUrl}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="foto">Subir archivo de foto (opcional)</label>
+                    <div class="file-dropzone">
+                        <input type="file"
+                               id="foto"
+                               name="foto"
+                               accept="image/png,image/jpeg,image/webp"
+                               aria-describedby="foto-help">
+                        <span id="foto-help" class="field-hint">Formatos permitidos: JPG, PNG o WEBP (máximo 5 MB).</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a th:href="@{/albumes/{id}(id=${album.id})}" class="btn btn-ghost">Cancelar</a>
+                <button type="submit" class="btn btn-primary" th:text="${modoEdicion} ? 'Guardar cambios' : 'Agregar lámina'">Guardar</button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

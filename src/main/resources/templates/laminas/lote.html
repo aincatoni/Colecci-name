@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Carga Masiva de Láminas')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main id="contenido-principal" class="container main-content" tabindex="-1">
+    <div class="form-card">
+        <div class="form-card-header">
+            <a th:href="@{/albumes/{id}(id=${album.id})}"
+               class="icon-btn icon-btn-soft"
+               th:attr="aria-label='Volver a ' + ${album.nombre}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                    <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+            <div>
+                <h1>Carga masiva de láminas</h1>
+                <p class="form-card-subtitle">Procesamiento atómico: si una línea falla, no se aplica ningún cambio parcial.</p>
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+        <div th:if="${erroresLote != null and !#lists.isEmpty(erroresLote)}" class="alert alert-error" role="alert">
+            <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 8v5m0 3h.01" stroke-linecap="round"/>
+            </svg>
+            <div class="alert-body">
+                <p><strong>No se procesó el lote (rollback atómico):</strong></p>
+                <ul>
+                    <li th:each="err : ${erroresLote}" th:text="${err}">Error</li>
+                </ul>
+            </div>
+        </div>
+
+        <form th:action="@{/albumes/{albumId}/laminas/lote(albumId=${album.id})}"
+              th:object="${loteForm}"
+              method="post"
+              novalidate>
+
+            <div class="form-section">
+                <fieldset class="fieldset-clean">
+                    <legend>Modo de carga masiva</legend>
+                    <div class="mode-cards">
+                        <label th:each="m, iter : ${modos}"
+                               class="mode-card"
+                               th:for="'modo-' + ${iter.index}">
+                            <span class="mode-card-header">
+                                <input type="radio"
+                                       th:id="'modo-' + ${iter.index}"
+                                       th:field="*{modo}"
+                                       th:value="${m}">
+                                <span class="mode-card-title" th:text="${m}">MODO</span>
+                            </span>
+                            <span class="mode-card-desc" th:switch="${m.name()}">
+                                <span th:case="'CREAR_O_SUMAR'">Crea láminas nuevas o suma la cantidad si el código ya existe.</span>
+                                <span th:case="'SOLO_CREAR'">Solo crea códigos nuevos; rechaza el lote si alguno ya existe.</span>
+                                <span th:case="'REEMPLAZAR_CANTIDAD'">Crea si no existe o reemplaza cantidad y datos si ya existe.</span>
+                            </span>
+                        </label>
+                    </div>
+                </fieldset>
+            </div>
+
+            <div class="form-section">
+                <h2 class="form-section-title">Ejemplo de formato</h2>
+                <pre class="lote-example" aria-label="Ejemplo de líneas válidas para carga masiva"><code># CODIGO;NOMBRE;TIPO;CANTIDAD[;SECCION[;ORDEN]]
+ARG-10;Lionel Messi;DORADA;2;Argentina;10
+CHI-01;Escudo Chile;HOLOGRAFICA;0;Chile;1
+BRA-09;Delantero Brasil;COMUN;1;Brasil;9</code></pre>
+
+                <div class="form-group">
+                    <label for="lineasTexto">Listado de láminas (una por línea)</label>
+                    <textarea id="lineasTexto"
+                              th:field="*{lineasTexto}"
+                              class="form-control lote-textarea"
+                              rows="8"
+                              aria-describedby="lote-help"
+                              placeholder="ARG-10;Lionel Messi;DORADA;2;Argentina;10"></textarea>
+                    <span id="lote-help" class="field-hint">
+                        Formato: <code>CODIGO;NOMBRE;TIPO;CANTIDAD[;SECCION[;ORDEN]]</code>.
+                        Tipos permitidos: COMUN, ESPECIAL, HOLOGRAFICA, DORADA, LIMITADA.
+                    </span>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a th:href="@{/albumes/{id}(id=${album.id})}" class="btn btn-ghost">Cancelar</a>
+                <button type="submit" class="btn btn-primary">Procesar lote</button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -8,5 +8,3 @@ target/
 *.log
 uploads/*
 !uploads/.gitkeep
-docs/capturas/*
-!docs/capturas/.gitkeep
