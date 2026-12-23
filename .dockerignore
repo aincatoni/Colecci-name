@@ -1,0 +1,10 @@
+.git
+target
+docs/capturas
+uploads/*
+!uploads/.gitkeep
+.idea
+.vscode
+.DS_Store
+*.log
+.env
